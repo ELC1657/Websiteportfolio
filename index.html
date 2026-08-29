@@ -43,6 +43,7 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 [data-theme="light"] {
+  color-scheme: light;
   --bg:          #f5f5f7;
   --bg2:         #ffffff;
   --bg3:         #f0f0f2;
@@ -60,6 +61,7 @@
   --nav-bg:      rgba(245,245,247,0.85);
 }
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg:          #282828;
   --bg2:         #1d2021;
   --bg3:         #32302f;
@@ -599,6 +601,62 @@ a.bc:hover .bc-foot { color: var(--accent); }
 a.bc:hover .bc-foot-arr { transform: translate(3px,-3px); }
 .bc-foot svg { width: 11px; height: 11px; flex-shrink: 0; }
 
+/* ── FEATURED CARD (2 cols x 2 rows -> six cards fill a 3x3 grid exactly) ── */
+.bc.feature { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; }
+.bc.feature .bc-viz { height: 268px; }
+
+/* Fact strip — gives the tall featured card substance instead of dead space */
+.bc-facts {
+  display: flex; gap: 34px; flex-wrap: wrap;
+  margin-top: 26px; padding-top: 22px; border-top: .5px solid var(--sep);
+}
+.bc-fact b {
+  display: block; font-size: 27px; font-weight: 700;
+  letter-spacing: -.03em; line-height: 1; margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.bc-fact i {
+  font-style: normal; font-family: var(--sf-mono); font-size: 9.5px;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--text3);
+}
+.bc.feature .bc-desc { font-size: 15px; }
+.bc.feature .bc-links { margin-top: auto; }
+
+/* Dialect swatch band — the five Sasak dialect colours SAWAH uses throughout */
+.bc-viz-dialects { display: flex; height: 100%; background: none; }
+.dl {
+  flex: 1; background: var(--c); position: relative;
+  display: flex; align-items: flex-end; padding: 11px 10px;
+  transition: flex .55s var(--ease);
+}
+.dl span {
+  font-family: var(--sf-mono); font-size: 8.5px; letter-spacing: .09em;
+  text-transform: uppercase; color: rgba(255,255,255,.94); white-space: nowrap;
+}
+.bc-viz-dialects:hover .dl { flex: .82; }
+.bc-viz-dialects .dl:hover { flex: 1.72; }
+
+/* Dual links for the featured card (whole-card anchor can't nest two hrefs) */
+.bc-links {
+  display: flex; gap: 9px; flex-wrap: wrap;
+  margin-top: 20px; padding-top: 16px; border-top: .5px solid var(--sep);
+}
+.bc-link {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 14px; border-radius: 999px; text-decoration: none;
+  font-family: var(--sf-mono); font-size: 10px;
+  letter-spacing: .13em; text-transform: uppercase;
+  color: var(--text3); border: .5px solid var(--sep);
+  transition: color .25s, border-color .25s, background .25s, transform .3s var(--ease);
+}
+.bc-link svg { width: 11px; height: 11px; flex-shrink: 0; }
+.bc-link:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+.bc-link-primary {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+
 /* ── WORK IN PROGRESS BADGE ── */
 .bc-head { display: flex; align-items: center; gap: 11px; flex-wrap: wrap; margin-bottom: 16px; }
 /* Match the badge's height so titles share a baseline with the badge-less cards */
@@ -655,6 +713,31 @@ a.bc:hover .bc-wip-cur { animation-duration: .42s; }
 
 .hero-btns { flex-wrap: wrap; }
 
+/* ── SKIP LINK ── */
+.skip-link {
+  position: absolute; top: -100px; left: 12px; z-index: 200;
+  padding: 12px 20px; border-radius: 12px;
+  background: var(--accent); color: #fff; text-decoration: none;
+  font-size: 13px; font-weight: 500;
+  transition: top .25s var(--ease);
+}
+.skip-link:focus, .skip-link:focus-visible { top: 12px; }
+
+/* Native hash navigation should clear the fixed nav */
+section[id], div[id].par-section { scroll-margin-top: 64px; }
+
+/* Headings shouldn't leave single-word widows */
+.sh, .par-title, .hero-title, .bc-title, .ac-title, .tl-role { text-wrap: balance; }
+.bc-desc, .ac-excerpt, .par-body, .about-text p { text-wrap: pretty; }
+
+/* Kill the 300ms double-tap delay; keep tap highlight deliberate */
+a, button, .chip, .bc, .cl { touch-action: manipulation; }
+a, button { -webkit-tap-highlight-color: transparent; }
+
+/* Notch / home-indicator safe areas for the fixed nav and footer */
+.nav-w { padding-left: max(32px, env(safe-area-inset-left)); padding-right: max(32px, env(safe-area-inset-right)); }
+footer { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+
 /* ── FOCUS VISIBILITY ── */
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 .pill:focus-visible, .cl:focus-visible, a.bc:focus-visible,
@@ -683,6 +766,8 @@ a.bc:hover .bc-wip-cur { animation-duration: .42s; }
   .about-grid { grid-template-columns: 1fr; gap: 36px; }
   .bento { grid-template-columns: 1fr; }
   .bc.w2 { grid-column: span 1; }
+  .bc.feature { grid-column: span 1; grid-row: span 1; }
+  .bc.feature .bc-viz { height: 160px; }
   .stats { grid-template-columns: 1fr 1fr; }
   .par-back-text { font-size: 18vw; }
   .writing-grid { grid-template-columns: 1fr; }
@@ -690,6 +775,8 @@ a.bc:hover .bc-wip-cur { animation-duration: .42s; }
 </style>
 </head>
 <body>
+
+<a href="#work" class="skip-link">Skip to content</a>
 
 <!-- NAV -->
 <nav>
@@ -702,19 +789,21 @@ a.bc:hover .bc-wip-cur { animation-duration: .42s; }
       <li><a href="#writing">Writing</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><button class="theme-btn" id="themeBtn"><div class="theme-knob"></div></button></li>
+      <li><button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle dark mode" aria-pressed="false"><div class="theme-knob" aria-hidden="true"></div></button></li>
     </ul>
   </div>
 </nav>
+
+<main id="main">
 
 <!-- HERO -->
 <section id="hero">
   <div class="hero-vignette"></div>
   <div class="hero-layer" id="heroLayer">
     <div class="hero-eyebrow-wrap">
-      <div class="hero-accent-line"></div>
+      <div class="hero-accent-line" aria-hidden="true"></div>
       <div class="hero-eyebrow">Cybersecurity Specialist &amp; Software Designer</div>
-      <div class="hero-accent-line flip"></div>
+      <div class="hero-accent-line flip" aria-hidden="true"></div>
     </div>
     <h1 class="hero-title">
       <span class="hw">Protecting</span><br>
@@ -729,7 +818,7 @@ a.bc:hover .bc-wip-cur { animation-duration: .42s; }
   </div>
   <div class="scroll-hint">
     <span>Scroll</span>
-    <div class="sh-line"></div>
+    <div class="sh-line" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -743,7 +832,7 @@ a.bc:hover .bc-wip-cur { animation-duration: .42s; }
     <div class="about-grid">
       <div class="about-text r d2">
         <p>Specializing in <strong>offensive security</strong>, penetration testing, and secure software architecture. I build robust security solutions and identify vulnerabilities before they become threats.</p>
-        <p>Across every engagement I bring <strong>Python & C-level systems knowledge</strong>, deep Linux/macOS fluency, and a builder's mindset, from homelab infrastructure to enterprise security assessments.</p>
+        <p>Across every engagement I bring <strong>Python & C-level systems knowledge</strong>, deep Linux/macOS fluency, and a builder’s mindset, from homelab infrastructure to enterprise security assessments.</p>
       </div>
       <div class="skills-grid r d3">
         <div class="chip glass"><div class="chip-name">Penetration Testing</div><div class="chip-cat">Offensive</div></div>
@@ -779,56 +868,62 @@ a.bc:hover .bc-wip-cur { animation-duration: .42s; }
     <div class="eyebrow r">Selected work</div>
     <h2 class="sh r d1">Projects &amp; case studies.</h2>
     <div class="bento">
-      <a href="https://github.com/ELC1657/OSINTMeridian" target="_blank" rel="noopener" class="glass bc w2 r d1">
-        <div class="bc-viz">
-          <div class="bc-viz-term">
-[*] target: example.com<br>
-[+] DNS: 93.184.216.34 · WHOIS: redacted<br>
-[+] Shodan: 3 open ports found<br>
-[+] GitHub dorking: 2 secrets exposed<br>
-[+] VirusTotal: clean · Subdomains: 14<br>
-<br>
-[*] target: example.com<br>
-[+] DNS: 93.184.216.34 · WHOIS: redacted<br>
-[+] Shodan: 3 open ports found<br>
-[+] GitHub dorking: 2 secrets exposed<br>
-[+] VirusTotal: clean · Subdomains: 14<br>
-          </div>
+      <div class="glass bc feature r d1">
+        <div class="bc-viz bc-viz-dialects" aria-hidden="true">
+          <div class="dl" style="--c:#2E4A63"><span>Kuto-Kute</span></div>
+          <div class="dl" style="--c:#3F6F6A"><span>Ngeto-Ngete</span></div>
+          <div class="dl" style="--c:#B4553A"><span>Ngeno-Ngene</span></div>
+          <div class="dl" style="--c:#4F7A46"><span>Meno-Mene</span></div>
+          <div class="dl" style="--c:#B8862F"><span>Meriaq-Meriku</span></div>
         </div>
         <span class="bc-num">01 · Featured</span>
+        <h3 class="bc-title">SAWAH</h3>
+        <p class="bc-desc">A dictionary for languages that never got one. The first is Sasak: three million speakers on Lombok, five dialects, almost nothing written down. Anyone who speaks it can add words from their phone, and entries publish immediately rather than queueing for review. Row-level security guards all six tables. Sign-in is a magic link, so there is no password store to breach.</p>
+        <div class="bc-facts">
+          <div class="bc-fact"><b>126</b><i>Active users</i></div>
+          <div class="bc-fact"><b>16</b><i>Row-level security policies</i></div>
+        </div>
+        <div class="bc-tags" style="margin-top:24px"><span class="bc-tag">TypeScript</span><span class="bc-tag">Next.js</span><span class="bc-tag">PostgreSQL</span><span class="bc-tag">Row-Level Security</span><span class="bc-tag">Passwordless Auth</span><span class="bc-tag">Supabase</span></div>
+        <div class="bc-links">
+          <a href="https://sawah.world" target="_blank" rel="noopener" class="bc-link bc-link-primary"><span translate="no">sawah.world</span><span class="bc-foot-arr">&#8599;</span></a>
+          <a href="https://github.com/ELC1657/SAWAH" target="_blank" rel="noopener" class="bc-link"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Source<span class="bc-foot-arr">&#8599;</span></a>
+        </div>
+      </div>
+      <a href="https://github.com/ELC1657/OSINTMeridian" target="_blank" rel="noopener" class="glass bc r d1">
+        <span class="bc-num">02 · 2026</span>
         <h3 class="bc-title">OSINT Meridian</h3>
         <p class="bc-desc">Passive recon aggregator for penetration testers. Type a target, get results from every source simultaneously in a live terminal UI: DNS, WHOIS, Shodan, VirusTotal, GitHub dorking, and more.</p>
-        <div class="bc-tags"><span class="bc-tag">Python</span><span class="bc-tag">OSINT</span><span class="bc-tag">Penetration Testing</span><span class="bc-tag">Terminal UI</span><span class="bc-tag">Recon</span></div>
+        <div class="bc-tags"><span class="bc-tag">Python</span><span class="bc-tag">OSINT</span><span class="bc-tag">Recon</span><span class="bc-tag">Terminal UI</span></div>
         <div class="bc-foot">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-          ELC1657/OSINTMeridian<span class="bc-foot-arr">↗</span>
+          <span translate="no">ELC1657/OSINTMeridian</span><span class="bc-foot-arr">&#8599;</span>
         </div>
       </a>
       <a href="https://github.com/ELC1657/terminalpacketsniffer" target="_blank" rel="noopener" class="glass bc r d2">
-        <span class="bc-num">02 · 2026</span>
+        <span class="bc-num">03 · 2026</span>
         <h3 class="bc-title">Terminal Packet Sniffer</h3>
         <p class="bc-desc">Terminal-based network packet sniffer with a live TUI showing real-time traffic, automatic security alerts, PCAP export/replay, and an interactive packet detail browser.</p>
         <div class="bc-tags"><span class="bc-tag">Python</span><span class="bc-tag">Scapy</span><span class="bc-tag">Network Security</span></div>
         <div class="bc-foot">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-          ELC1657/terminalpacketsniffer<span class="bc-foot-arr">↗</span>
+          <span translate="no">ELC1657/terminalpacketsniffer</span><span class="bc-foot-arr">↗</span>
         </div>
       </a>
       <a href="https://github.com/ELC1657/SSH-portfolio" target="_blank" rel="noopener" class="glass bc bc-building r d2">
         <div class="bc-head">
-          <span class="bc-num">03 · 2026</span>
-          <span class="bc-wip"><span class="bc-wip-cur"></span>In development</span>
+          <span class="bc-num">04 · 2026</span>
+          <span class="bc-wip"><span class="bc-wip-cur" aria-hidden="true"></span>In development</span>
         </div>
         <h3 class="bc-title">SSH Portfolio</h3>
         <p class="bc-desc">This portfolio, rebuilt as a Go terminal application you connect to over SSH. Bubble Tea TUI with an animated splash, keyboard navigation, and the same sections rendered entirely in the terminal. Work in progress — follow along in the repo.</p>
         <div class="bc-tags"><span class="bc-tag">Go</span><span class="bc-tag">Bubble Tea</span><span class="bc-tag">SSH</span><span class="bc-tag">TUI</span></div>
         <div class="bc-foot">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-          ELC1657/SSH-portfolio<span class="bc-foot-arr">↗</span>
+          <span translate="no">ELC1657/SSH-portfolio</span><span class="bc-foot-arr">↗</span>
         </div>
       </a>
       <div class="glass bc r d3">
-        <span class="bc-num">04 · 2024</span>
+        <span class="bc-num">05 · 2024</span>
         <h3 class="bc-title">Homelab NAS with VPN</h3>
         <p class="bc-desc">Multi-disk RAID 6 storage system (Linux mdadm) with Samba/NFS shares. Self-hosted WireGuard/OpenVPN with dynamic DNS, port forwarding, and firewall rules.</p>
         <div class="bc-tags"><span class="bc-tag">Linux</span><span class="bc-tag">WireGuard</span><span class="bc-tag">OpenVPN</span><span class="bc-tag">RAID 6</span></div>
@@ -838,7 +933,7 @@ a.bc:hover .bc-wip-cur { animation-duration: .42s; }
         </div>
       </div>
       <div class="glass bc r d3">
-        <span class="bc-num">05 · 2025</span>
+        <span class="bc-num">06 · 2025</span>
         <h3 class="bc-title">Intrusion Detection System</h3>
         <p class="bc-desc">Network monitoring and traffic analysis system on home network using signature-based detection. Configured Snort/Suricata with Syslog for centralized logging and real-time alerting.</p>
         <div class="bc-tags"><span class="bc-tag">Snort</span><span class="bc-tag">Suricata</span><span class="bc-tag">Wireshark</span></div>
@@ -859,7 +954,7 @@ a.bc:hover .bc-wip-cur { animation-duration: .42s; }
   <div class="par-front" id="par2-front">
     <div class="par-eyebrow r">Philosophy</div>
     <h2 class="par-title r d1"><span class="grad-reveal">Security</span> is not<br>a product.</h2>
-    <p class="par-body r d2">It's a continuous practice. One that demands adversarial thinking, deep curiosity, and relentless iteration.</p>
+    <p class="par-body r d2">It’s a continuous practice. One that demands adversarial thinking, deep curiosity, and relentless iteration.</p>
   </div>
 </div>
 
@@ -872,32 +967,32 @@ a.bc:hover .bc-wip-cur { animation-duration: .42s; }
     <h2 class="sh r d1">Full-spectrum security.</h2>
   </div>
   <div class="mq-track">
-    <div class="mp"><span class="mpd"></span>Network Penetration Testing</div>
-    <div class="mp"><span class="mpd g"></span>Malware Reverse Engineering</div>
-    <div class="mp"><span class="mpd"></span>Cloud Security Architecture</div>
-    <div class="mp"><span class="mpd g"></span>Threat Hunting</div>
-    <div class="mp"><span class="mpd"></span>OSINT &amp; Reconnaissance</div>
-    <div class="mp"><span class="mpd g"></span>Binary Exploitation</div>
-    <div class="mp"><span class="mpd"></span>Network Penetration Testing</div>
-    <div class="mp"><span class="mpd g"></span>Malware Reverse Engineering</div>
-    <div class="mp"><span class="mpd"></span>Cloud Security Architecture</div>
-    <div class="mp"><span class="mpd g"></span>Threat Hunting</div>
-    <div class="mp"><span class="mpd"></span>OSINT &amp; Reconnaissance</div>
-    <div class="mp"><span class="mpd g"></span>Binary Exploitation</div>
+    <div class="mp"><span class="mpd" aria-hidden="true"></span>Network Penetration Testing</div>
+    <div class="mp"><span class="mpd g" aria-hidden="true"></span>Malware Reverse Engineering</div>
+    <div class="mp"><span class="mpd" aria-hidden="true"></span>Cloud Security Architecture</div>
+    <div class="mp"><span class="mpd g" aria-hidden="true"></span>Threat Hunting</div>
+    <div class="mp"><span class="mpd" aria-hidden="true"></span>OSINT &amp; Reconnaissance</div>
+    <div class="mp"><span class="mpd g" aria-hidden="true"></span>Binary Exploitation</div>
+    <div class="mp"><span class="mpd" aria-hidden="true"></span>Network Penetration Testing</div>
+    <div class="mp"><span class="mpd g" aria-hidden="true"></span>Malware Reverse Engineering</div>
+    <div class="mp"><span class="mpd" aria-hidden="true"></span>Cloud Security Architecture</div>
+    <div class="mp"><span class="mpd g" aria-hidden="true"></span>Threat Hunting</div>
+    <div class="mp"><span class="mpd" aria-hidden="true"></span>OSINT &amp; Reconnaissance</div>
+    <div class="mp"><span class="mpd g" aria-hidden="true"></span>Binary Exploitation</div>
   </div>
   <div class="mq-track rev" style="margin-top:10px">
-    <div class="mp"><span class="mpd g"></span>Incident Response Planning</div>
-    <div class="mp"><span class="mpd"></span>SIEM Tuning &amp; Automation</div>
-    <div class="mp"><span class="mpd g"></span>Active Directory Attacks</div>
-    <div class="mp"><span class="mpd"></span>Social Engineering</div>
-    <div class="mp"><span class="mpd g"></span>Cryptography</div>
-    <div class="mp"><span class="mpd"></span>Web Application Security</div>
-    <div class="mp"><span class="mpd g"></span>Incident Response Planning</div>
-    <div class="mp"><span class="mpd"></span>SIEM Tuning &amp; Automation</div>
-    <div class="mp"><span class="mpd g"></span>Active Directory Attacks</div>
-    <div class="mp"><span class="mpd"></span>Social Engineering</div>
-    <div class="mp"><span class="mpd g"></span>Cryptography</div>
-    <div class="mp"><span class="mpd"></span>Web Application Security</div>
+    <div class="mp"><span class="mpd g" aria-hidden="true"></span>Incident Response Planning</div>
+    <div class="mp"><span class="mpd" aria-hidden="true"></span>SIEM Tuning &amp; Automation</div>
+    <div class="mp"><span class="mpd g" aria-hidden="true"></span>Active Directory Attacks</div>
+    <div class="mp"><span class="mpd" aria-hidden="true"></span>Social Engineering</div>
+    <div class="mp"><span class="mpd g" aria-hidden="true"></span>Cryptography</div>
+    <div class="mp"><span class="mpd" aria-hidden="true"></span>Web Application Security</div>
+    <div class="mp"><span class="mpd g" aria-hidden="true"></span>Incident Response Planning</div>
+    <div class="mp"><span class="mpd" aria-hidden="true"></span>SIEM Tuning &amp; Automation</div>
+    <div class="mp"><span class="mpd g" aria-hidden="true"></span>Active Directory Attacks</div>
+    <div class="mp"><span class="mpd" aria-hidden="true"></span>Social Engineering</div>
+    <div class="mp"><span class="mpd g" aria-hidden="true"></span>Cryptography</div>
+    <div class="mp"><span class="mpd" aria-hidden="true"></span>Web Application Security</div>
   </div>
 </section>
 
@@ -910,34 +1005,34 @@ a.bc:hover .bc-wip-cur { animation-duration: .42s; }
     <h2 class="sh r d1">Latest articles &amp;<br><span class="grad-reveal">research.</span></h2>
     <div class="writing-grid">
       <a href="https://emilianocybersec.substack.com/p/handala-wiped-200000-stryker-devices" target="_blank" rel="noopener" class="glass ac r d1">
-        <div class="ac-img"><img src="handala.webp" alt="Stryker headquarters" loading="lazy" decoding="async"></div>
+        <div class="ac-img"><img src="handala.webp" alt="Stryker headquarters" loading="lazy" decoding="async" width="960" height="641"></div>
         <div class="ac-body">
           <div class="ac-date">Mar 13, 2026</div>
-          <div class="ac-title">Handala Wiped 200,000 Stryker Devices. They Didn't Need Malware.</div>
+          <div class="ac-title">Handala Wiped 200,000 Stryker Devices. They Didn’t Need Malware.</div>
           <div class="ac-excerpt">Iran-linked hacking group Handala has claimed a mass destructive attack on medical technology giant Stryker, sending thousands of employees home across 79 countries.</div>
           <div class="ac-arr">↗</div>
         </div>
       </a>
       <a href="https://emilianocybersec.substack.com/p/ruby-jumper-how-north-koreas-scarcruft" target="_blank" rel="noopener" class="glass ac r d2">
-        <div class="ac-img"><img src="scarcruft.webp" alt="Air gap bridging" style="object-position: center 70%;" loading="lazy" decoding="async"></div>
+        <div class="ac-img"><img src="scarcruft.webp" alt="Air gap bridging" style="object-position: center 70%;" loading="lazy" decoding="async" width="960" height="639"></div>
         <div class="ac-body">
           <div class="ac-date">Mar 1, 2026</div>
-          <div class="ac-title">Ruby Jumper: How North Korea's ScarCruft Is Bridging the Air Gap</div>
-          <div class="ac-excerpt">ScarCruft's latest campaign deploys six malware families, abuses Bluetooth, and targets air-gapped networks previously thought unreachable.</div>
+          <div class="ac-title">Ruby Jumper: How North Korea’s ScarCruft Is Bridging the Air Gap</div>
+          <div class="ac-excerpt">ScarCruft’s latest campaign deploys six malware families, abuses Bluetooth, and targets air-gapped networks previously thought unreachable.</div>
           <div class="ac-arr">↗</div>
         </div>
       </a>
       <a href="https://emilianocybersec.substack.com/p/europe-is-waking-up-to-its-digital" target="_blank" rel="noopener" class="glass ac r d3">
-        <div class="ac-img"><img src="europe.webp" alt="US EU chip" loading="lazy" decoding="async"></div>
+        <div class="ac-img"><img src="europe.webp" alt="US EU chip" loading="lazy" decoding="async" width="960" height="639"></div>
         <div class="ac-body">
           <div class="ac-date">Feb 26, 2026</div>
-          <div class="ac-title">Europe Is Waking Up to Its Digital Dependency, and It's Uncomfortable</div>
-          <div class="ac-excerpt">Washington's unpredictability is doing what years of EU policy couldn't: forcing Europe off American infrastructure.</div>
+          <div class="ac-title">Europe Is Waking Up to Its Digital Dependency, and It’s Uncomfortable</div>
+          <div class="ac-excerpt">Washington’s unpredictability is doing what years of EU policy couldn’t: forcing Europe off American infrastructure.</div>
           <div class="ac-arr">↗</div>
         </div>
       </a>
       <a href="https://emilianocybersec.substack.com/p/technical-breakdown-of-notpetya" target="_blank" rel="noopener" class="glass ac r d4">
-        <div class="ac-img"><img src="notpetya.webp" alt="NotPetya ransomware screen" loading="lazy" decoding="async"></div>
+        <div class="ac-img"><img src="notpetya.webp" alt="NotPetya ransomware screen" loading="lazy" decoding="async" width="732" height="432"></div>
         <div class="ac-body">
           <div class="ac-date">Feb 25, 2026</div>
           <div class="ac-title">Technical Breakdown of NotPetya</div>
@@ -985,8 +1080,8 @@ a.bc:hover .bc-wip-cur { animation-duration: .42s; }
 <section id="contact">
   <div class="c-w">
     <div class="eyebrow r">Contact</div>
-    <h2 class="sh r d1" style="margin-bottom:18px">Let's build<br><span class="grad-reveal">something secure.</span></h2>
-    <p class="r d2">I'm looking for a full-time role in offensive security or security engineering. If you're hiring, I'd like to hear from you.</p>
+    <h2 class="sh r d1" style="margin-bottom:18px">Let’s build<br><span class="grad-reveal">something secure.</span></h2>
+    <p class="r d2">I’m looking for a full-time role in offensive security or security engineering. If you’re hiring, I’d like to hear from you.</p>
     <div class="r d2"><a href="mailto:emzo1657@pm.me?subject=Role%20enquiry" class="pill pill-blue">Send an email</a></div>
     <div class="c-links r d3">
       <a href="resume.pdf" download="Emiliano-Compassi-CV.pdf" class="glass cl"><span class="cl-lbl">Résumé (PDF)</span><span class="cl-arr">↓</span></a>
@@ -997,9 +1092,11 @@ a.bc:hover .bc-wip-cur { animation-duration: .42s; }
   </div>
 </section>
 
+</main>
+
 <footer>
   <span>© 2026 Emiliano L. Compassi</span>
-  <span><span class="f-dot"></span>Open to full-time roles</span>
+  <span><span class="f-dot" aria-hidden="true"></span>Open to full-time roles</span>
   <span>CompTIA A+ · Security+ · CS50</span>
 </footer>
 
@@ -1012,9 +1109,13 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const html = document.documentElement;
 const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
 
-document.getElementById('themeBtn').addEventListener('click', () => {
+const themeBtn = document.getElementById('themeBtn');
+themeBtn.setAttribute('aria-pressed', String(html.dataset.theme === 'dark'));
+
+themeBtn.addEventListener('click', () => {
   const next = html.dataset.theme === 'light' ? 'dark' : 'light';
   html.dataset.theme = next;
+  themeBtn.setAttribute('aria-pressed', String(next === 'dark'));
   try { localStorage.setItem('theme', next); } catch (e) {}
   applyTw();
 });
@@ -1047,30 +1148,25 @@ function onScroll() {
   ticking = true;
   requestAnimationFrame(() => {
     if (reduceMotion.matches) { ticking = false; return; }
+    // ── READ PHASE ── every layout query happens before any style write,
+    // so the browser only lays out once per frame instead of thrashing.
     const sy = window.scrollY;
+    const vh = window.innerHeight;
+    const p1 = document.getElementById('par1');
+    const p2 = document.getElementById('par2');
+    const o1 = p1 ? (vpProgress(p1) - 0.5) * vh : null;
+    const o2 = p2 ? (vpProgress(p2) - 0.5) * vh : null;
 
-    // Hero: content moves up at 40% of scroll speed (classic parallax)
+    // ── WRITE PHASE ──
     const heroLayer = document.getElementById('heroLayer');
     if (heroLayer) heroLayer.style.transform = `translateY(${sy * 0.4}px)`;
-
-    // Parallax section 1 + gradient reveal
-    const p1 = document.getElementById('par1');
-    if (p1) {
-      const prog = vpProgress(p1);
-      const offset = (prog - 0.5) * window.innerHeight;
-      document.getElementById('par1-back').style.transform  = `translateY(${offset * 0.25}px)`;
-      document.getElementById('par1-front').style.transform = `translateY(${offset * -0.12}px)`;
-
-      // Scroll-driven gradient removed — shimmer is always on
+    if (o1 !== null) {
+      document.getElementById('par1-back').style.transform  = `translateY(${o1 * 0.25}px)`;
+      document.getElementById('par1-front').style.transform = `translateY(${o1 * -0.12}px)`;
     }
-
-    // Parallax section 2
-    const p2 = document.getElementById('par2');
-    if (p2) {
-      const prog = vpProgress(p2);
-      const offset = (prog - 0.5) * window.innerHeight;
-      document.getElementById('par2-back').style.transform  = `translateY(${offset * 0.25}px)`;
-      document.getElementById('par2-front').style.transform = `translateY(${offset * -0.12}px)`;
+    if (o2 !== null) {
+      document.getElementById('par2-back').style.transform  = `translateY(${o2 * 0.25}px)`;
+      document.getElementById('par2-front').style.transform = `translateY(${o2 * -0.12}px)`;
     }
 
     ticking = false;
