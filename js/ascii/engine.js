@@ -1,5 +1,10 @@
 // Dot-matrix renderer (WebGL).
 //
+// One WebGL context is shared by every scene on the page: each scene draws
+// into it and the result is copied to that scene's own 2D canvas. Browsers cap
+// the number of live WebGL contexts (as low as 8 on phones), so one context per
+// canvas does not scale.
+//
 // A scene paints a fixed grid of cells: colour plus a brightness level each.
 // Every cell is one GPU point sprite, drawn as a dot sized by its level, or as
 // a character when ASCII mode is on. Cells sit on springs: the pointer pushes
@@ -62,7 +67,62 @@ function atlas() {
 const mounted = new Set();
 let mode = 0; // 0 dots, 1 ASCII characters
 export function setMode(m) { mode = m === 'ascii' ? 1 : 0; mounted.forEach(h => h.poke()); }
-document.fonts?.load('700 32px "JetBrains Mono"').then(() => { atlasCanvas = null; mounted.forEach(h => h.reatlas()); }).catch(() => {});
+
+/* ── The shared context ── */
+const shared = { canvas: null, gl: null, u: {}, loc: {}, tex: null, gen: 0, ok: false, failed: false };
+
+function setupShared() {
+  const gl = shared.gl;
+  const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    console.error('dot-matrix shader:', gl.getProgramInfoLog(prog));
+    shared.failed = true; shared.ok = false; return;
+  }
+  gl.useProgram(prog);
+  for (const name of ['uRes', 'uOrigin', 'uCell', 'uMode', 'uPtr', 'uAtlas', 'uTime', 'uCount']) shared.u[name] = gl.getUniformLocation(prog, name);
+  for (const name of ['aCell', 'aOff', 'aCol']) { shared.loc[name] = gl.getAttribLocation(prog, name); gl.enableVertexAttribArray(shared.loc[name]); }
+  shared.tex = gl.createTexture();
+  loadAtlas();
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.enable(gl.SCISSOR_TEST);
+  gl.clearColor(0, 0, 0, 0);
+  shared.gen++;          // every scene must rebuild its buffers for this context
+  shared.ok = true;
+}
+
+function loadAtlas() {
+  const gl = shared.gl;
+  if (!gl || shared.failed) return;
+  gl.bindTexture(gl.TEXTURE_2D, shared.tex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlas());
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+}
+
+function ensureShared() {
+  if (shared.failed) return false;
+  if (!shared.canvas) {
+    const cv = shared.canvas = document.createElement('canvas');
+    // If the browser takes the context away (GPU reset, memory pressure), ask
+    // for it back and rebuild everything when it returns.
+    cv.addEventListener('webglcontextlost', e => { e.preventDefault(); shared.ok = false; });
+    cv.addEventListener('webglcontextrestored', () => { setupShared(); mounted.forEach(h => h.poke()); });
+    shared.gl = cv.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true });
+    if (!shared.gl) { shared.failed = true; return false; }
+    setupShared();
+  }
+  return shared.ok;
+}
+
+document.fonts?.load('700 32px "JetBrains Mono"').then(() => {
+  atlasCanvas = null;
+  if (shared.ok) { loadAtlas(); mounted.forEach(h => h.poke()); }
+}).catch(() => {});
 
 export function mount(canvas, makeScene, opts = {}) {
   const scene = makeScene();
@@ -84,64 +144,32 @@ export function mount(canvas, makeScene, opts = {}) {
   if (fit === 'width') canvas.style.aspectRatio = `${cols} / ${rows}`;
   if (scene.ground) canvas.style.background = scene.ground;
 
-  let gl = null, prog, u = {}, bufCol, bufOff, tex;
+  const ctx = canvas.getContext('2d');
+  let bufCell = null, bufOff = null, bufCol = null, gen = -1;
   let W = 0, H = 0, dpr = 1, cell = 1, ox = 0, oy = 0;
-  let t = 0, last = 0, lastSim = -1e9, raf = 0, visible = false, near = false;
-  let pointer = null, energy = false, dirty = true, offDirty = true;
+  let t = 0, lastSim = -1e9, raf = 0, visible = false, painted = false;
+  let pointer = null, energy = false, dirty = true, offDirty = true, colDirty = false;
 
-  function initGL() {
-    if (gl) return true;
-    gl = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: 'low-power' });
-    if (!gl) { canvas.classList.add('no-gl'); return false; }
-    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
-    prog = gl.createProgram();
-    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.error('dot-matrix shader:', gl.getProgramInfoLog(prog)); canvas.classList.add('no-gl'); gl = null; return false; }
-    gl.useProgram(prog);
-    for (const name of ['uRes', 'uOrigin', 'uCell', 'uMode', 'uPtr', 'uAtlas', 'uTime', 'uCount']) u[name] = gl.getUniformLocation(prog, name);
-    const attr = (name, data, size, type, norm, usage) => {
-      const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, usage);
-      const loc = gl.getAttribLocation(prog, name); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, type, norm, 0, 0);
-      return b;
-    };
-    attr('aCell', cells, 2, gl.FLOAT, false, gl.STATIC_DRAW);
-    bufOff = attr('aOff', off, 2, gl.FLOAT, false, gl.DYNAMIC_DRAW);
-    bufCol = attr('aCol', px.c, 4, gl.UNSIGNED_BYTE, true, gl.DYNAMIC_DRAW);
-    tex = gl.createTexture(); loadAtlas();
-    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gl.clearColor(0, 0, 0, 0);
-    W = 0; resize(); dirty = offDirty = true;
-    return true;
-  }
-  function loadAtlas() {
-    if (!gl) return;
-    gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlas());
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    dirty = true;
-  }
-  // Browsers cap live WebGL contexts, so far-off canvases give theirs back.
-  function dropGL() {
-    if (!gl) return;
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
-    gl = null;
+  // (Re)create this scene's buffers in the shared context.
+  function ensureBuffers() {
+    if (gen === shared.gen) return;
+    const gl = shared.gl;
+    const make = (data, usage) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, usage); return b; };
+    bufCell = make(cells, gl.STATIC_DRAW);
+    bufOff = make(off, gl.DYNAMIC_DRAW);
+    bufCol = make(px.c, gl.DYNAMIC_DRAW);
+    gen = shared.gen; offDirty = false; colDirty = false; dirty = true;
   }
 
   function resize() {
-    if (!gl) return;
     const r = canvas.getBoundingClientRect();
     if (r.width < 2 || r.height < 2) return;
     dpr = Math.min(2, window.devicePixelRatio || 1);
     const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
     if (w === W && h === H) return;
-    W = canvas.width = w; H = canvas.height = h;
+    W = canvas.width = w; H = canvas.height = h;   // resizing clears the 2D canvas
     cell = fit === 'cover' ? Math.max(W / cols, H / rows) : W / cols;
     ox = (W - cols * cell) * anchor[0]; oy = fit === 'cover' ? (H - rows * cell) * anchor[1] : 0;
-    gl.viewport(0, 0, W, H);
     dirty = true;
   }
 
@@ -176,45 +204,58 @@ export function mount(canvas, makeScene, opts = {}) {
   }
 
   function draw(now) {
-    if (offDirty) { gl.bindBuffer(gl.ARRAY_BUFFER, bufOff); gl.bufferSubData(gl.ARRAY_BUFFER, 0, off); offDirty = false; }
+    if (!W || !H || !ensureShared()) return;
+    const gl = shared.gl, sc = shared.canvas, u = shared.u, loc = shared.loc;
+    // The shared canvas only ever grows, so scenes of different sizes do not thrash it.
+    if (sc.width < W || sc.height < H) { sc.width = Math.max(sc.width, W); sc.height = Math.max(sc.height, H); }
+    ensureBuffers();
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufCell); gl.vertexAttribPointer(loc.aCell, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufOff);
+    if (offDirty) { gl.bufferSubData(gl.ARRAY_BUFFER, 0, off); offDirty = false; }
+    gl.vertexAttribPointer(loc.aOff, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufCol);
+    if (colDirty) { gl.bufferSubData(gl.ARRAY_BUFFER, 0, px.c); colDirty = false; }
+    gl.vertexAttribPointer(loc.aCol, 4, gl.UNSIGNED_BYTE, true, 0, 0);
+
+    gl.viewport(0, 0, W, H); gl.scissor(0, 0, W, H);
     gl.uniform2f(u.uRes, W, H); gl.uniform2f(u.uOrigin, ox, oy); gl.uniform1f(u.uCell, cell);
     gl.uniform1f(u.uMode, mode); gl.uniform1f(u.uTime, now / 1000); gl.uniform1f(u.uCount, GLYPHS.length);
     const lens = pointer && !reduced.matches;
     gl.uniform3f(u.uPtr, lens ? pointer.x * dpr : 0, lens ? pointer.y * dpr : 0, lens ? radius * dpr * 0.62 : 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.POINTS, 0, n);
-    dirty = false;
+    if (gl.isContextLost()) return;   // keep the last good picture on screen
+
+    // GL's origin is bottom-left; the drawn region sits at the bottom of the shared canvas.
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(sc, 0, sc.height - H, W, H, 0, 0, W, H);
+    dirty = false; painted = true;
   }
 
   function sim() {
     px.still = reduced.matches;
     scene.frame(reduced.matches ? still : t, px);
-    gl.bindBuffer(gl.ARRAY_BUFFER, bufCol); gl.bufferSubData(gl.ARRAY_BUFFER, 0, px.c);
-    dirty = true;
+    colDirty = true; dirty = true;
   }
 
   function tick(now) {
     raf = 0;
-    if (!visible || document.hidden || !gl) return;
-    const dt = Math.min(100, now - last); last = now;
+    if (!visible || document.hidden) return;
+    if (!W) resize();
     if (now - lastSim >= 1000 / fps - 2 && (!reduced.matches || lastSim < 0)) {
-      t += reduced.matches ? 0 : (lastSim < 0 ? 0 : Math.min(100, now - lastSim)) / 1000;
+      t += reduced.matches || lastSim < 0 ? 0 : Math.min(100, now - lastSim) / 1000;
       lastSim = now; sim();
     }
     physics();
-    if (dirty || energy || pointer) draw(now);
-    if (!reduced.matches || energy) raf = requestAnimationFrame(tick);
+    if (dirty || energy || pointer || !painted) draw(now);
+    if (shared.failed) { canvas.classList.add('no-gl'); return; }
+    if (!reduced.matches || energy || !painted) raf = requestAnimationFrame(tick);
   }
-  const wake = () => { if (!raf && visible && gl) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const wake = () => { if (!raf && visible) raf = requestAnimationFrame(tick); };
 
   const ro = new ResizeObserver(() => { resize(); wake(); });
   ro.observe(canvas);
-  const ioNear = new IntersectionObserver(([e]) => {
-    near = e.isIntersecting;
-    if (near) { if (initGL()) { lastSim = -1e9; wake(); } } else dropGL();
-  }, { rootMargin: '700px 0px' });
-  ioNear.observe(canvas);
-  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); }, { rootMargin: '60px 0px' });
+  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); }, { rootMargin: '120px 0px' });
   io.observe(canvas);
   document.addEventListener('visibilitychange', wake);
   reduced.addEventListener('change', () => { lastSim = -1e9; wake(); });
@@ -224,10 +265,7 @@ export function mount(canvas, makeScene, opts = {}) {
   pointerTarget.addEventListener('pointermove', move, { passive: true });
   pointerTarget.addEventListener('pointerleave', leave);
 
-  const handle = {
-    poke() { dirty = true; wake(); },
-    reatlas() { loadAtlas(); wake(); },
-  };
+  const handle = { poke() { dirty = true; painted = false; wake(); } };
   mounted.add(handle);
   return handle;
 }

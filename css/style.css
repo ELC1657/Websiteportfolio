@@ -132,6 +132,7 @@ h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(58px, 9.6vw, 
 /* ── WORK ── */
 .work { background: var(--ground); padding: 150px 0 120px; }
 .proj { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 70px); align-items: center; margin-top: 110px; }
+.proj.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
 .proj.flip figure { order: 2; }
 .proj figure { border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px color-mix(in srgb, var(--cream) 14%, transparent), 0 40px 90px -40px #000; }
 .proj figure canvas { cursor: crosshair; }
@@ -194,7 +195,7 @@ canvas.no-gl { visibility: hidden; }
   .now { grid-template-columns: 1fr; margin-top: 44px; }
   .route { padding: 38px var(--gutter); gap: 10px; font-size: 10px; letter-spacing: .08em; }
   .work { padding: 90px 0 80px; }
-  .proj { grid-template-columns: 1fr; margin-top: 64px; gap: 22px; }
+  .proj, .proj.flip { grid-template-columns: 1fr; margin-top: 64px; gap: 22px; }
   .proj.flip figure { order: 0; }
   .paper { padding: 90px 0 80px; }
   .posts { grid-template-columns: 1fr; margin-top: 48px; gap: 44px; }
