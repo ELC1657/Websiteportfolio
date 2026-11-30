@@ -1,1345 +1,279 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Emiliano L. Compassi · Cybersecurity Specialist</title>
-<meta name="description" content="Cybersecurity specialist focused on offensive security, penetration testing and secure software architecture. CompTIA Security+ certified. Open to full-time roles.">
+<title>Emiliano L. Compassi · IT Administrator &amp; Cybersecurity</title>
+<meta name="description" content="IT administrator focused on cybersecurity, based in Montreux. Ran IT for an 80-person hotel and restaurant, did OSINT for a newspaper investigation, and builds network monitoring and recon tools in Python.">
 <meta name="author" content="Emiliano L. Compassi">
-<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#282828" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#03050d">
 
 <link rel="canonical" href="https://emilianocompassi.dev/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://emilianocompassi.dev/">
 <meta property="og:site_name" content="Emiliano L. Compassi">
-<meta property="og:title" content="Emiliano L. Compassi · Cybersecurity Specialist">
-<meta property="og:description" content="Offensive security, penetration testing and secure software architecture. CompTIA Security+ certified. Open to full-time roles.">
+<meta property="og:title" content="Emiliano L. Compassi · IT Administrator &amp; Cybersecurity">
+<meta property="og:description" content="IT administration, OSINT, and network monitoring and recon tools built in Python. Based in Montreux, open to roles in Vaud and Geneva.">
 <meta property="og:image" content="https://emilianocompassi.dev/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Emiliano L. Compassi — Cybersecurity Specialist">
+<meta property="og:image:alt" content="Emiliano L. Compassi, IT administrator and cybersecurity. Dot-matrix drawing of Lake Geneva at night.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Emiliano L. Compassi · Cybersecurity Specialist">
-<meta name="twitter:description" content="Offensive security, penetration testing and secure software architecture. CompTIA Security+ certified. Open to full-time roles.">
+<meta name="twitter:title" content="Emiliano L. Compassi · IT Administrator &amp; Cybersecurity">
+<meta name="twitter:description" content="IT administration, OSINT, and network monitoring and recon tools built in Python. Based in Montreux, open to roles in Vaud and Geneva.">
 <meta name="twitter:image" content="https://emilianocompassi.dev/og-image.png">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230071e3'/%3E%3Ctext x='50' y='69' font-family='-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif' font-size='54' font-weight='600' letter-spacing='-3' fill='%23ffffff' text-anchor='middle'%3EEC%3C/text%3E%3C/svg%3E">
-
-<!-- Resolve theme before first paint so dark-mode visitors never see a light flash -->
-<script>
-  (function () {
-    try {
-      var saved = localStorage.getItem('theme');
-      document.documentElement.dataset.theme = saved
-        || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    } catch (e) { /* private mode — fall back to the markup default */ }
-  })();
-</script>
-<style>
-:root {
-  --sf: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-  --sf-mono: "SF Mono", ui-monospace, Menlo, monospace;
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-}
-[data-theme="light"] {
-  color-scheme: light;
-  --bg:          #f5f5f7;
-  --bg2:         #ffffff;
-  --bg3:         #f0f0f2;
-  --text:        #1d1d1f;
-  --text2:       rgba(29,29,31,0.55);
-  --text3:       rgba(29,29,31,0.30);
-  --sep:         rgba(0,0,0,0.08);
-  --accent:      #0071e3;
-  --accent2:     #1c8b3c;
-  --glass-bg:    rgba(255,255,255,0.72);
-  --glass-bgh:   rgba(255,255,255,0.88);
-  --glass-bd:    rgba(255,255,255,0.85);
-  --glass-sh:    0 2px 1px rgba(255,255,255,.7) inset, 0 8px 40px rgba(0,0,0,.09);
-  --glass-shh:   0 2px 1px rgba(255,255,255,.7) inset, 0 24px 64px rgba(0,0,0,.13);
-  --nav-bg:      rgba(245,245,247,0.85);
-}
-[data-theme="dark"] {
-  color-scheme: dark;
-  --bg:          #282828;
-  --bg2:         #1d2021;
-  --bg3:         #32302f;
-  --text:        #ebdbb2;
-  --text2:       rgba(235,219,178,0.65);
-  --text3:       rgba(235,219,178,0.35);
-  --sep:         rgba(235,219,178,0.10);
-  --accent:      #d79921;
-  --accent2:     #b8bb26;
-  --glass-bg:    rgba(60,56,54,0.55);
-  --glass-bgh:   rgba(80,73,69,0.70);
-  --glass-bd:    rgba(235,219,178,0.12);
-  --glass-sh:    0 1px 1px rgba(235,219,178,.05) inset, 0 12px 48px rgba(0,0,0,.45);
-  --glass-shh:   0 1px 1px rgba(235,219,178,.08) inset, 0 28px 72px rgba(0,0,0,.60);
-  --nav-bg:      rgba(29,32,33,0.88);
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--sf);
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-  transition: background .35s, color .35s;
-}
-
-/* ── NAV ── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  height: 48px;
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  background: var(--nav-bg);
-  border-bottom: .5px solid var(--sep);
-  display: flex; align-items: center; justify-content: center;
-  transition: background .35s;
-}
-.nav-w { width: 100%; max-width: 100%; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; }
-.nav-logo { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
-.nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
-.nav-links a { font-size: 12px; color: var(--text2); text-decoration: none; transition: color .3s; }
-.nav-links a.nav-active { color: var(--text); }
-.nav-links a:hover { color: var(--text); }
-.theme-btn {
-  width: 62px; height: 24px; border-radius: 999px;
-  border: none; cursor: pointer; position: relative;
-  flex-shrink: 0; padding: 0;
-  background: rgba(120,120,128,0.18);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  box-shadow:
-    inset 0 0 0 .5px rgba(0,0,0,0.10),
-    inset 0 1px 3px rgba(0,0,0,0.08),
-    0 1px 1px rgba(255,255,255,0.5);
-  transition: background .35s cubic-bezier(.16,1,.3,1), box-shadow .35s;
-  -webkit-tap-highlight-color: transparent;
-}
-[data-theme="dark"] .theme-btn {
-  background: var(--accent);
-  box-shadow:
-    inset 0 0 0 .5px rgba(255,255,255,0.12),
-    0 0 14px rgba(215,153,33,.30);
-}
-/* Oval knob — iOS 26 style */
-.theme-knob {
-  position: absolute;
-  top: 2px; left: 2px;
-  width: 32px; height: 20px;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.92);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow:
-    0 2px 8px rgba(0,0,0,0.18),
-    0 1px 2px rgba(0,0,0,0.12),
-    0 0 0 .5px rgba(0,0,0,0.04),
-    inset 0 1px 0 rgba(255,255,255,0.8);
-  transition: transform .38s cubic-bezier(.34,1.4,.64,1), width .15s cubic-bezier(.16,1,.3,1);
-  will-change: transform;
-}
-[data-theme="dark"] .theme-knob { transform: translateX(26px); }
-.theme-btn:active .theme-knob { width: 36px; }
-[data-theme="dark"] .theme-btn:active .theme-knob { transform: translateX(22px); width: 36px; }
-
-/* ── HERO ── */
-#hero {
-  height: 100svh; min-height: 600px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; overflow: hidden; position: relative;
-  background: radial-gradient(ellipse 70% 60% at 50% 48%, var(--bg2) 0%, var(--bg) 100%);
-}
-
-/* Parallax layer: this div moves slower than scroll */
-.hero-layer {
-  position: absolute; inset: 0;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  will-change: transform;
-}
-
-.hero-eyebrow {
-  font-family: var(--sf-mono); font-size: 11px; letter-spacing: .18em;
-  text-transform: uppercase; color: var(--accent); margin-bottom: 22px;
-  opacity: 0; transform: translateY(12px);
-  animation: up .7s .15s var(--ease) forwards;
-}
-.hero-title {
-  font-size: clamp(60px, 9.5vw, 132px); font-weight: 700;
-  letter-spacing: -.04em; line-height: .96;
-  color: var(--text);
-  opacity: 1; transform: none; animation: none;
-}
-.hero-sub {
-  font-size: clamp(17px, 2vw, 22px); font-weight: 400; line-height: 1.6;
-  color: var(--text2); max-width: 480px; margin: 26px auto 0;
-  opacity: 0; transform: translateY(14px);
-  animation: up .8s .52s var(--ease) forwards;
-}
-.hero-btns {
-  display: flex; gap: 12px; justify-content: center; margin-top: 48px;
-  opacity: 0; transform: translateY(12px);
-  animation: up .7s .72s var(--ease) forwards;
-}
-
-/* scroll hint line */
-.scroll-hint {
-  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
-  display: flex; flex-direction: column; align-items: center; gap: 6px;
-  opacity: 0; animation: up .5s 1.3s forwards;
-}
-.scroll-hint span { font-family: var(--sf-mono); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--text3); }
-.sh-line { width: 1px; height: 36px; background: linear-gradient(to bottom, var(--accent), transparent); animation: shPulse 2s ease-in-out infinite; }
-@keyframes shPulse { 0%,100%{opacity:1;transform:scaleY(1)} 50%{opacity:.3;transform:scaleY(.5)} }
-
-@keyframes up {
-  from { opacity: 0; transform: translateY(24px); filter: blur(10px); }
-  to   { opacity: 1; transform: translateY(0);    filter: blur(0); }
-}
-
-/* ── BUTTONS ── */
-.pill {
-  display: inline-flex; align-items: center;
-  padding: 12px 24px; border-radius: 980px;
-  font-family: var(--sf); font-size: 15px; font-weight: 400;
-  text-decoration: none; border: none; cursor: pointer;
-  transition: transform .3s var(--ease), filter .2s;
-  position: relative; overflow: hidden;
-  -webkit-font-smoothing: antialiased;
-}
-.pill::before {
-  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 50%;
-  background: linear-gradient(rgba(255,255,255,.15), transparent);
-  border-radius: inherit; pointer-events: none;
-}
-.pill-ripple {
-  position: absolute; border-radius: 50%; pointer-events: none;
-  background: var(--ripple, rgba(255,255,255,0.2));
-  transform: scale(0); opacity: 1;
-  animation: rippleOut .55s var(--ease) forwards;
-}
-@keyframes rippleOut {
-  to { transform: scale(1); opacity: 0; }
-}
-.pill-blue { background: var(--accent); color: #fff; --ripple: rgba(255,255,255,0.28); }
-.pill-blue:hover { filter: brightness(1.09); transform: scale(1.03) translateY(-1px); }
-.pill-soft {
-  background: var(--glass-bg); color: var(--text);
-  border: .5px solid var(--glass-bd);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  box-shadow: var(--glass-sh);
-  --ripple: rgba(0,0,0,0.07);
-}
-.pill-soft:hover { background: var(--glass-bgh); transform: scale(1.03) translateY(-1px); }
-
-/* ── DIVIDER ── */
-.div { height: .5px; background: var(--sep); }
-
-/* ── GLASS ── */
-.glass {
-  background: var(--glass-bg);
-  border: .5px solid var(--glass-bd);
-  border-radius: 20px;
-  backdrop-filter: blur(60px) saturate(200%) brightness(105%);
-  -webkit-backdrop-filter: blur(60px) saturate(200%) brightness(105%);
-  box-shadow: var(--glass-sh);
-  position: relative; overflow: hidden;
-  transition: background .3s, box-shadow .4s, transform .4s var(--ease);
-}
-/* specular top edge */
-.glass::after {
-  content: ''; position: absolute;
-  top: 0; left: 10%; right: 10%; height: .75px;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,.5) 30%, rgba(255,255,255,1) 50%, rgba(255,255,255,.5) 70%, transparent);
-  border-radius: 999px; pointer-events: none;
-}
-/* inner surface */
-.glass::before {
-  content: ''; position: absolute; inset: 0; border-radius: inherit;
-  background: linear-gradient(155deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.04) 50%, transparent 100%);
-  pointer-events: none;
-}
-.glass:hover {
-  background: var(--glass-bgh);
-  box-shadow: var(--glass-shh);
-}
-
-/* ── SECTION ── */
-.sp { padding: 160px 0; position: relative; }
-.w  { max-width: 980px; margin: 0 auto; padding: 0 22px; }
-.eyebrow { font-family: var(--sf-mono); font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--accent); margin-bottom: 22px; }
-.sh { font-size: clamp(38px, 5vw, 66px); font-weight: 700; line-height: 1.03; letter-spacing: -.03em; }
-.sh .d { color: var(--text2); }
-
-/* ── REVEAL ── */
-.r { opacity:0; transform:translateY(40px); filter:blur(7px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease), filter 1s var(--ease); }
-.r.in { opacity:1; transform:translateY(0); filter:blur(0); }
-.d1{transition-delay:.08s} .d2{transition-delay:.17s} .d3{transition-delay:.27s} .d4{transition-delay:.38s}
-
-/* ── PARALLAX SECTIONS ── */
-/* These full-height sections let content layers scroll at different speeds */
-.par-section {
-  position: relative;
-  min-height: 100svh;
-  display: flex; align-items: center; justify-content: center;
-  overflow: hidden;
-  background: var(--bg2);
-}
-.par-section.alt { background: var(--bg3); }
-
-/* The slow layer (background text / large type) */
-.par-back {
-  position: absolute; inset: 0;
-  display: flex; align-items: center; justify-content: center;
-  pointer-events: none; user-select: none;
-  will-change: transform;
-}
-.par-back-text {
-  font-size: clamp(80px, 16vw, 220px);
-  font-weight: 700; letter-spacing: -.06em;
-  color: var(--sep); line-height: 1;
-  white-space: nowrap;
-}
-
-/* The fast layer (foreground content) */
-.par-front {
-  position: relative; z-index: 2;
-  max-width: 700px; padding: 0 24px;
-  text-align: center;
-  will-change: transform;
-}
-.par-eyebrow { font-family: var(--sf-mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
-.par-title {
-  font-size: clamp(44px, 7vw, 96px); font-weight: 700;
-  line-height: .97; letter-spacing: -.04em; margin-bottom: 22px;
-}
-.par-body { font-size: clamp(17px, 1.9vw, 21px); color: var(--text2); line-height: 1.75; max-width: 520px; margin: 0 auto; }
-
-/* Always-on shimmer gradient */
-.grad-reveal {
-  background: linear-gradient(90deg,
-    var(--accent) 0%,
-    oklch(0.62 0.18 300) 35%,
-    oklch(0.72 0.16 210) 55%,
-    var(--accent) 80%,
-    oklch(0.62 0.18 300) 100%);
-  background-size: 300% 100%;
-  padding-right: 0.08em;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: gradShimmer 3s ease-in-out infinite;
-}
-@keyframes gradShimmer {
-  0%   { background-position: 200% 0; }
-  50%  { background-position: 0% 0; }
-  100% { background-position: 200% 0; }
-}
-
-/* ── ABOUT ── */
-#about { background: var(--bg2); }
-.about-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: center; margin-top: 64px; }
-.about-text p { font-size: 18px; line-height: 1.82; color: var(--text2); margin-bottom: 20px; }
-.about-text p strong { color: var(--text); font-weight: 500; }
-.skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.chip { padding: 14px 18px; border-radius: 14px; transition: transform .35s var(--ease); cursor: default; }
-.chip:hover { transform: scale(1.04); }
-.chip-name { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
-.chip-cat  { font-family: var(--sf-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
-
-/* ── BENTO ── */
-#work { background: var(--bg); }
-.bento { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 56px; }
-.bc { padding: 32px 28px; cursor: default; }
-.bc.w2 { grid-column: span 2; }
-.bc-num { font-family: var(--sf-mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; display: block; }
-.bc-title { font-size: clamp(18px,2vw,24px); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; margin-bottom: 10px; }
-.bc-desc  { font-size: 14px; line-height: 1.65; color: var(--text2); margin-bottom: 20px; }
-.bc-tags  { display: flex; flex-wrap: wrap; gap: 7px; }
-.bc-tag {
-  font-family: var(--sf-mono); font-size: 10px; padding: 4px 10px;
-  border-radius: 999px; border: .5px solid var(--sep);
-  color: var(--text3); text-transform: uppercase; letter-spacing: .06em;
-  transition:
-    border-color .25s calc(var(--i, 0) * .055s),
-    color        .25s calc(var(--i, 0) * .055s),
-    transform    .35s calc(var(--i, 0) * .055s) var(--ease);
-}
-.bc:hover .bc-tag { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); }
-
-.bc-viz {
-  height: 140px; border-radius: 12px; overflow: hidden; margin-bottom: 22px;
-  background: var(--bg3);
-}
-.bc-viz-term {
-  font-family: var(--sf-mono); font-size: 11px; line-height: 1.9;
-  padding: 14px 18px; width: 100%;
-  color: var(--accent);
-  animation: termScroll 10s linear infinite; white-space: nowrap; overflow: hidden;
-}
-@keyframes termScroll { from{transform:translateY(0)} to{transform:translateY(-50%)} }
-
-/* ── STATS ── */
-.stats { display: grid; grid-template-columns: repeat(4,1fr); margin-top: 56px; border: .5px solid var(--sep); border-radius: 20px; overflow: hidden; }
-.sc { padding: 36px 24px; text-align: center; border-right: .5px solid var(--sep); background: var(--glass-bg); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); transition: background .25s; }
-.sc:last-child { border-right: none; }
-.sc:hover { background: var(--glass-bgh); }
-.sc-n { font-size: 52px; font-weight: 700; letter-spacing: -.04em; line-height: 1; margin-bottom: 6px; }
-.sc-n sup { font-size: 24px; color: var(--accent); }
-.sc-l { font-size: 12px; color: var(--text3); letter-spacing: .04em; }
-
-/* ── MARQUEE ── */
-#expertise { background: var(--bg2); padding: 100px 0; overflow: hidden; }
-.mq-head { text-align: center; padding: 0 22px; margin-bottom: 56px; }
-.mq-track { display: flex; gap: 10px; animation: mqL 28s linear infinite; width: max-content; margin-bottom: 10px; }
-.mq-track.rev { animation: mqR 34s linear infinite; }
-@keyframes mqL { from{transform:translateX(0)} to{transform:translateX(-50%)} }
-@keyframes mqR { from{transform:translateX(-50%)} to{transform:translateX(0)} }
-.mp {
-  flex-shrink: 0; display: flex; align-items: center; gap: 9px;
-  padding: 11px 20px; border-radius: 999px;
-  background: var(--glass-bg); border: .5px solid var(--glass-bd);
-  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-  font-size: 13px; color: var(--text2); white-space: nowrap;
-}
-.mpd { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
-.mpd.g { background: var(--accent2); }
-
-/* ── TIMELINE ── */
-#experience { background: var(--bg2); }
-.tl { padding-left: 28px; border-left: .5px solid var(--sep); margin-top: 64px; }
-.tlr { padding: 0 0 52px 32px; position: relative; cursor: default; }
-.tlr::before {
-  content: ''; position: absolute; left: -5px; top: 7px;
-  width: 9px; height: 9px; border-radius: 50%;
-  background: var(--bg2); border: 1px solid var(--sep);
-  transition: border-color .25s, background .25s;
-}
-.tlr:hover::before { border-color: var(--accent); background: var(--accent); }
-.tl-yr   { font-family: var(--sf-mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
-.tl-role { font-size: 19px; font-weight: 600; letter-spacing: -.01em; margin-bottom: 3px; }
-.tl-org  { font-size: 14px; color: var(--text2); font-style: italic; margin-bottom: 10px; }
-.tl-info { font-size: 14px; line-height: 1.65; color: var(--text2); max-width: 520px; }
-
-/* ── WRITING ── */
-#writing { background: var(--bg3); }
-.writing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 56px; }
-.ac {
-  padding: 0; cursor: pointer; display: flex; flex-direction: column;
-  text-decoration: none; color: var(--text); overflow: hidden;
-}
-.ac-img {
-  width: 100%; height: 200px; overflow: hidden; flex-shrink: 0;
-  border-radius: 20px 20px 0 0;
-}
-.ac-img img {
-  width: 100%; height: 100%; object-fit: cover;
-  transition: transform .6s cubic-bezier(0.16, 1, 0.3, 1);
-  display: block;
-}
-.ac:hover .ac-img img { transform: scale(1.04); }
-.ac-body { padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-.ac-date {
-  font-family: var(--sf-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--text3); padding: 4px 10px; border-radius: 999px;
-  border: .5px solid var(--sep); display: inline-block; align-self: flex-start;
-  transition: border-color .25s, color .25s;
-}
-.ac:hover .ac-date { border-color: var(--accent); color: var(--accent); }
-.ac-title { font-size: 17px; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; flex: 1; }
-.ac-excerpt { font-size: 13px; line-height: 1.7; color: var(--text2); }
-.ac-arr { font-size: 13px; color: var(--text3); align-self: flex-end; transition: transform .2s, color .2s; }
-.ac:hover .ac-arr { transform: translate(3px, -3px); color: var(--accent); }
-
-/* ── CONTACT ── */
-#contact { background: var(--bg); padding: 140px 0 100px; text-align: center; }
-.c-w { max-width: 540px; margin: 0 auto; padding: 0 22px; }
-.c-w p { font-size: 17px; color: var(--text2); line-height: 1.65; margin-bottom: 44px; }
-.c-links { max-width: 360px; margin: 40px auto 0; display: flex; flex-direction: column; gap: 10px; }
-.cl {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 16px 22px; border-radius: 14px; text-decoration: none; color: var(--text);
-  transition: transform .35s var(--ease);
-}
-.cl:hover { transform: translateY(-4px); }
-.cl-lbl { font-family: var(--sf-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
-.cl-arr { color: var(--text3); transition: transform .2s, color .2s; }
-.cl:hover .cl-arr { transform: translate(3px,-3px); color: var(--accent); }
-
-/* ── FOOTER ── */
-footer { padding: 20px 22px; border-top: .5px solid var(--sep); display: flex; align-items: center; justify-content: space-between; max-width: 980px; margin: 0 auto; }
-footer span { font-family: var(--sf-mono); font-size: 11px; letter-spacing: .1em; color: var(--text3); text-transform: uppercase; }
-.f-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); animation: blink 2s ease-in-out infinite; display: inline-block; margin-right: 7px; }
-@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
-
-/* ── CINEMATIC HERO ── */
-
-/* Film grain — multiply darkens subtly on light, screen lifts on dark */
-#hero::before {
-  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 240px 240px;
-  opacity: 0.045; mix-blend-mode: multiply;
-}
-[data-theme="dark"] #hero::before { mix-blend-mode: screen; opacity: 0.055; }
-
-/* Vignette — airy in light, cinematic dark in dark */
-.hero-vignette {
-  position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background:
-    radial-gradient(ellipse 110% 90% at 50% 50%, transparent 38%, rgba(0,0,0,0.06) 100%),
-    linear-gradient(to bottom, rgba(0,0,0,0.02) 0%, transparent 12%, transparent 86%, rgba(0,0,0,0.04) 100%);
-}
-[data-theme="dark"] .hero-vignette {
-  background:
-    radial-gradient(ellipse 110% 90% at 50% 50%, transparent 30%, rgba(0,0,4,0.55) 100%),
-    linear-gradient(to bottom, rgba(0,0,4,0.18) 0%, transparent 14%, transparent 82%, rgba(0,0,4,0.32) 100%);
-}
-
-/* Hero layer and scroll hint sit above pseudo-elements */
-.hero-layer { z-index: 2; }
-.scroll-hint { z-index: 2; }
-
-/* Larger, more imposing hero title */
-.hero-title {
-  font-size: clamp(72px, 12vw, 168px);
-  letter-spacing: -.055em;
-}
-
-/* Word-by-word reveal */
-.hero-title .hw {
-  display: inline-block;
-  opacity: 0; transform: translateY(22px); filter: blur(10px);
-  animation: up 1s calc(.28s + var(--d, 0s)) var(--ease) forwards;
-}
-/* Line break between "Protecting" and "what matters." */
-.hero-title br { display: block; content: ''; }
-
-/* Horizontal accent lines flanking eyebrow */
-.hero-eyebrow-wrap {
-  display: flex; align-items: center; gap: 18px; justify-content: center;
-  margin-bottom: 26px;
-  opacity: 0; animation: up .7s .12s var(--ease) forwards;
-}
-.hero-eyebrow-wrap .hero-eyebrow { margin-bottom: 0; opacity: 1; transform: none; animation: none; }
-.hero-accent-line {
-  width: 44px; height: .5px;
-  background: linear-gradient(90deg, transparent, var(--accent));
-}
-.hero-accent-line.flip {
-  background: linear-gradient(270deg, transparent, var(--accent));
-}
-
-/* Section headings — push the scale for more typographic drama */
-.sh { font-size: clamp(42px, 6vw, 80px); }
-.par-title { font-size: clamp(52px, 8.5vw, 116px); }
-
-/* Heading word-by-word reveal */
-.wrd {
-  display: inline-block;
-  opacity: 0; transform: translateY(16px); filter: blur(8px);
-  transition:
-    opacity  .85s calc(var(--d, 0s)) var(--ease),
-    transform .85s calc(var(--d, 0s)) var(--ease),
-    filter   .80s calc(var(--d, 0s)) var(--ease);
-}
-.wrd.in { opacity: 1; transform: none; filter: blur(0); }
-/* Once words are split, bypass the container's .r animation */
-.wrd-split {
-  opacity: 1 !important; transform: none !important;
-  filter: none !important; transition: none !important; animation: none !important;
-}
-
-/* ── GRUVBOX DARK OVERRIDES ── */
-[data-theme="dark"] .grad-reveal {
-  background: linear-gradient(90deg,
-    #83a598 0%,
-    #d3869b 35%,
-    #8ec07c 55%,
-    #83a598 75%,
-    #d3869b 100%);
-  background-size: 300% 100%;
-  padding-right: 0.08em;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: gradShimmer 3s ease-in-out infinite;
-}
-[data-theme="dark"] .pill-blue {
-  background: #d79921;
-  color: #1d2021;
-}
-[data-theme="dark"] .pill-blue:hover { filter: brightness(1.12); }
-[data-theme="dark"] .hero-vignette {
-  background:
-    radial-gradient(ellipse 110% 90% at 50% 50%, transparent 30%, rgba(29,20,10,0.60) 100%),
-    linear-gradient(to bottom, rgba(29,20,10,0.20) 0%, transparent 14%, transparent 82%, rgba(29,20,10,0.35) 100%);
-}
-
-/* ── LINKABLE WORK CARDS ── */
-a.bc { text-decoration: none; color: inherit; cursor: pointer; }
-/* Column layout so every card's footer rule sits on the same baseline */
-.bc { display: flex; flex-direction: column; }
-.bc-viz { flex-shrink: 0; }
-.bc-tags { margin-bottom: 20px; }
-.bc-foot {
-  display: flex; align-items: center; gap: 8px;
-  margin-top: auto; padding-top: 16px;
-  border-top: .5px solid var(--sep);
-  font-family: var(--sf-mono); font-size: 10px;
-  letter-spacing: .13em; text-transform: uppercase;
-  color: var(--text3); transition: color .25s;
-}
-a.bc:hover .bc-foot { color: var(--accent); }
-.bc-foot-arr { margin-left: auto; transition: transform .25s var(--ease); }
-a.bc:hover .bc-foot-arr { transform: translate(3px,-3px); }
-.bc-foot svg { width: 11px; height: 11px; flex-shrink: 0; }
-
-/* ── FEATURED CARD (2 cols x 2 rows -> six cards fill a 3x3 grid exactly) ── */
-.bc.feature { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; }
-.bc.feature .bc-viz { height: 268px; }
-
-/* Fact strip — gives the tall featured card substance instead of dead space */
-.bc-facts {
-  display: flex; gap: 34px; flex-wrap: wrap;
-  margin-top: 26px; padding-top: 22px; border-top: .5px solid var(--sep);
-}
-.bc-fact b {
-  display: block; font-size: 27px; font-weight: 700;
-  letter-spacing: -.03em; line-height: 1; margin-bottom: 6px;
-  font-variant-numeric: tabular-nums;
-}
-.bc-fact i {
-  font-style: normal; font-family: var(--sf-mono); font-size: 9.5px;
-  letter-spacing: .14em; text-transform: uppercase; color: var(--text3);
-}
-.bc.feature .bc-desc { font-size: 15px; }
-.bc.feature .bc-links { margin-top: auto; }
-
-/* Dialect swatch band — the five Sasak dialect colours SAWAH uses throughout */
-.bc-viz-dialects { display: flex; height: 100%; background: none; }
-.dl {
-  flex: 1; background: var(--c); position: relative;
-  display: flex; align-items: flex-end; padding: 11px 10px;
-  transition: flex .55s var(--ease);
-}
-.dl span {
-  font-family: var(--sf-mono); font-size: 8.5px; letter-spacing: .09em;
-  text-transform: uppercase; color: rgba(255,255,255,.94); white-space: nowrap;
-}
-.bc-viz-dialects:hover .dl { flex: .82; }
-.bc-viz-dialects .dl:hover { flex: 1.72; }
-
-/* Dual links for the featured card (whole-card anchor can't nest two hrefs) */
-.bc-links {
-  display: flex; gap: 9px; flex-wrap: wrap;
-  margin-top: 20px; padding-top: 16px; border-top: .5px solid var(--sep);
-}
-.bc-link {
-  display: inline-flex; align-items: center; gap: 7px;
-  padding: 7px 14px; border-radius: 999px; text-decoration: none;
-  font-family: var(--sf-mono); font-size: 10px;
-  letter-spacing: .13em; text-transform: uppercase;
-  color: var(--text3); border: .5px solid var(--sep);
-  transition: color .25s, border-color .25s, background .25s, transform .3s var(--ease);
-}
-.bc-link svg { width: 11px; height: 11px; flex-shrink: 0; }
-.bc-link:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
-.bc-link-primary {
-  color: var(--accent);
-  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
-  background: color-mix(in srgb, var(--accent) 9%, transparent);
-}
-
-/* ── WORK IN PROGRESS BADGE ── */
-.bc-head { display: flex; align-items: center; gap: 11px; flex-wrap: wrap; margin-bottom: 16px; }
-/* Match the badge's height so titles share a baseline with the badge-less cards */
-.bc-num { line-height: 20px; }
-.bc-head .bc-num { margin-bottom: 0; }
-.bc-wip {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 4px 11px 4px 9px; border-radius: 999px;
-  font-family: var(--sf-mono); font-size: 9px;
-  letter-spacing: .15em; text-transform: uppercase;
-  color: var(--accent); white-space: nowrap;
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  border: .5px solid color-mix(in srgb, var(--accent) 34%, transparent);
-  transform-origin: left center;
-  transition:
-    background .32s var(--ease),
-    border-color .32s var(--ease),
-    box-shadow .4s var(--ease),
-    transform .32s var(--ease);
-}
-/* Hover: the badge lights up rather than lifting — deliberately unlike the tag
-   pills below, and the cursor blinks faster, as if the build sped up. */
-a.bc:hover .bc-wip {
-  background: color-mix(in srgb, var(--accent) 24%, transparent);
-  border-color: color-mix(in srgb, var(--accent) 62%, transparent);
-  /* inset so the glow is clipped to the pill instead of blooming outside it */
-  box-shadow: inset 0 0 10px color-mix(in srgb, var(--accent) 32%, transparent);
-  transform: scale(1.06);
-}
-a.bc:hover .bc-wip-cur { animation-duration: .42s; }
-/* Blinking block cursor — the project is a terminal app, so the cue is one too.
-   Drawn in CSS rather than a glyph: block characters sit on the text baseline
-   and can't be optically centred inside the pill. */
-.bc-wip-cur {
-  width: 5px; height: 9px; border-radius: 1px;
-  background: currentColor; flex-shrink: 0;
-  animation: wipBlink 1.1s steps(1) infinite;
-}
-@keyframes wipBlink { 0%, 50% { opacity: 1 } 50.01%, 100% { opacity: 0 } }
-
-/* The specular top edge sweeps instead of sitting still: still being built */
-.bc-building::after {
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,.55) 35%, #fff 50%, rgba(255,255,255,.55) 65%, transparent);
-  background-size: 55% 100%; background-repeat: no-repeat;
-  animation: buildSweep 3.6s var(--ease) infinite;
-}
-@keyframes buildSweep {
-  0%   { background-position: -70% 0; }
-  100% { background-position: 170% 0; }
-}
-
-/* Give the tilt somewhere to project into — without this, rotateX/Y render flat */
-.bento, .skills-grid, .writing-grid, .c-links { perspective: 1400px; }
-
-.hero-btns { flex-wrap: wrap; }
-
-/* ── SKIP LINK ── */
-.skip-link {
-  position: absolute; top: -100px; left: 12px; z-index: 200;
-  padding: 12px 20px; border-radius: 12px;
-  background: var(--accent); color: #fff; text-decoration: none;
-  font-size: 13px; font-weight: 500;
-  transition: top .25s var(--ease);
-}
-.skip-link:focus, .skip-link:focus-visible { top: 12px; }
-
-/* Native hash navigation should clear the fixed nav */
-section[id], div[id].par-section { scroll-margin-top: 64px; }
-
-/* Headings shouldn't leave single-word widows */
-.sh, .par-title, .hero-title, .bc-title, .ac-title, .tl-role { text-wrap: balance; }
-.bc-desc, .ac-excerpt, .par-body, .about-text p { text-wrap: pretty; }
-
-/* Kill the 300ms double-tap delay; keep tap highlight deliberate */
-a, button, .chip, .bc, .cl { touch-action: manipulation; }
-a, button { -webkit-tap-highlight-color: transparent; }
-
-/* Notch / home-indicator safe areas for the fixed nav and footer */
-.nav-w { padding-left: max(32px, env(safe-area-inset-left)); padding-right: max(32px, env(safe-area-inset-right)); }
-footer { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
-
-/* ── FOCUS VISIBILITY ── */
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-.pill:focus-visible, .cl:focus-visible, a.bc:focus-visible,
-.ac:focus-visible { outline-offset: 4px; }
-.theme-btn:focus-visible { outline-offset: 3px; }
-
-/* ── REDUCED MOTION ── */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: .001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .001ms !important;
-  }
-  .r, .wrd, .hw, .hero-eyebrow, .hero-eyebrow-wrap,
-  .hero-sub, .hero-btns, .scroll-hint {
-    opacity: 1 !important; transform: none !important; filter: none !important;
-  }
-  .mq-track, .mq-track.rev, .bc-viz-term { animation: none !important; }
-  .bc-wip-cur { opacity: 1 !important; }
-  .bc-building::after { animation: none !important; background-position: 50% 0 !important; }
-}
-
-@media (max-width: 740px) {
-  .nav-links li:not(:last-child) { display: none; }
-  .about-grid { grid-template-columns: 1fr; gap: 36px; }
-  .bento { grid-template-columns: 1fr; }
-  .bc.w2 { grid-column: span 1; }
-  .bc.feature { grid-column: span 1; grid-row: span 1; }
-  .bc.feature .bc-viz { height: 160px; }
-  .stats { grid-template-columns: 1fr 1fr; }
-  .par-back-text { font-size: 18vw; }
-  .writing-grid { grid-template-columns: 1fr; }
-}
-</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2303050d'/%3E%3Cg fill='%23f6ecc8'%3E%3Ccircle cx='8' cy='8' r='2.6'/%3E%3Ccircle cx='16' cy='8' r='1.4'/%3E%3Ccircle cx='24' cy='8' r='2.6'/%3E%3Ccircle cx='8' cy='16' r='2.6'/%3E%3Ccircle cx='16' cy='16' r='2.6'/%3E%3Ccircle cx='24' cy='16' r='1'/%3E%3Ccircle cx='8' cy='24' r='2.6'/%3E%3Ccircle cx='16' cy='24' r='1.4'/%3E%3Ccircle cx='24' cy='24' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<a href="#work" class="skip-link">Skip to content</a>
+<a href="#places" class="skip-link">Skip to content</a>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-w">
-    <div class="nav-logo">Emiliano L. Compassi</div>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#expertise">Skills</a></li>
-      <li><a href="#writing">Writing</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li><button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle dark mode" aria-pressed="false"><div class="theme-knob" aria-hidden="true"></div></button></li>
-    </ul>
-  </div>
-</nav>
+<header class="bar">
+  <a class="bar-name" href="#top">Emiliano L. Compassi</a>
+  <p class="bar-where" aria-hidden="true"><span class="bar-dot"></span><span id="where">46.43°N 6.91°E · Montreux</span></p>
+  <nav aria-label="Sections">
+    <a href="#places">Places</a>
+    <a href="#work">Work</a>
+    <a href="#writing">Writing</a>
+    <a href="#toolkit">Toolkit</a>
+    <a href="#contact">Contact</a>
+    <a class="bar-cv" href="resume.pdf" download="Emiliano-Compassi-CV.pdf">CV <span aria-hidden="true">↓</span></a>
+  </nav>
+</header>
 
 <main id="main">
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-vignette"></div>
-  <div class="hero-layer" id="heroLayer">
-    <div class="hero-eyebrow-wrap">
-      <div class="hero-accent-line" aria-hidden="true"></div>
-      <div class="hero-eyebrow">Cybersecurity Specialist &amp; Software Designer</div>
-      <div class="hero-accent-line flip" aria-hidden="true"></div>
+<!-- ───────────── HERO · MONTREUX ───────────── -->
+<section id="top" class="plate hero" data-plate data-where="46.43°N 6.91°E · Montreux" style="--ground:#03050d">
+  <canvas data-scene="montreux" data-fit="cover" data-anchor="0.86,0.55" role="img" aria-label="Animated dot-matrix drawing of Lake Geneva at night seen from Montreux: the floodlit Château de Chillon on its rock, the snow-covered Dents du Midi under a full moon, town lights on the hillside and a lake steamer crossing"></canvas>
+  <div class="plate-scrim" aria-hidden="true"></div>
+  <div class="plate-text">
+    <p class="label">Now · Montreux, Switzerland</p>
+    <h1>Emiliano<br>L. Compassi</h1>
+    <p class="hero-role">IT administrator, focused on <em>cybersecurity</em>.</p>
+    <p class="hero-sub">I've run IT for an 80-person hotel and restaurant, done OSINT research for a newspaper investigation, and I build my own network monitoring and recon tools in Python.</p>
+    <div class="actions">
+      <a class="btn btn-solid" href="resume.pdf" download="Emiliano-Compassi-CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
+      <a class="btn" href="mailto:emzo1657@pm.me?subject=Role%20enquiry">Email me</a>
+      <a class="btn" href="https://github.com/ELC1657" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
     </div>
-    <h1 class="hero-title">
-      <span class="hw">Protecting</span><br>
-      <span class="hw" style="--d:.24s">what</span> <span class="hw" style="--d:.44s">matters.</span>
-    </h1>
-    <p class="hero-sub">Offensive security, penetration testing &amp;<br>secure software architecture.</p>
-    <div class="hero-btns">
-      <a href="#work" class="pill pill-blue">View work</a>
-      <a href="resume.pdf" class="pill pill-soft" download="Emiliano-Compassi-CV.pdf">Download résumé</a>
-      <a href="#contact" class="pill pill-soft">Get in touch</a>
-    </div>
+    <dl class="facts">
+      <div><dt>Based</dt><dd>Montreux, VD · Permit C</dd></div>
+      <div><dt>Looking for</dt><dd>Security, IT support or sysadmin roles in Vaud or Geneva</dd></div>
+      <div><dt>Speaks</dt><dd>English C2 · Italian native · French C1</dd></div>
+    </dl>
   </div>
-  <div class="scroll-hint">
-    <span>Scroll</span>
-    <div class="sh-line" aria-hidden="true"></div>
-  </div>
-</section>
-
-<div class="div"></div>
-
-<!-- ABOUT -->
-<section id="about" class="sp">
-  <div class="w">
-    <div class="eyebrow r">About</div>
-    <h2 class="sh r d1">Built for the<br>adversarial edge.</h2>
-    <div class="about-grid">
-      <div class="about-text r d2">
-        <p>Specializing in <strong>offensive security</strong>, penetration testing, and secure software architecture. I build robust security solutions and identify vulnerabilities before they become threats.</p>
-        <p>Across every engagement I bring <strong>Python & C-level systems knowledge</strong>, deep Linux/macOS fluency, and a builder’s mindset, from homelab infrastructure to enterprise security assessments.</p>
-      </div>
-      <div class="skills-grid r d3">
-        <div class="chip glass"><div class="chip-name">Penetration Testing</div><div class="chip-cat">Offensive</div></div>
-        <div class="chip glass"><div class="chip-name">Python · C · C++</div><div class="chip-cat">Languages</div></div>
-        <div class="chip glass"><div class="chip-name">OSINT &amp; Recon</div><div class="chip-cat">Intelligence</div></div>
-        <div class="chip glass"><div class="chip-name">Network Security</div><div class="chip-cat">Packet Analysis</div></div>
-        <div class="chip glass"><div class="chip-name">Linux · macOS · Windows</div><div class="chip-cat">Systems</div></div>
-        <div class="chip glass"><div class="chip-name">AWS · Cloud Infra</div><div class="chip-cat">Infrastructure</div></div>
-        <div class="chip glass"><div class="chip-name">React · TypeScript</div><div class="chip-cat">Software Design</div></div>
-        <div class="chip glass"><div class="chip-name">IDS/IPS · Snort</div><div class="chip-cat">Defensive</div></div>
-      </div>
+  <div class="plate-foot">
+    <p>Château de Chillon · Lac Léman · <span id="clock">--:--</span> local<br><span class="hint">Every dot is drawn live. Move over the picture.</span></p>
+    <div class="mode" role="group" aria-label="Rendering">
+      <button type="button" data-mode="dots" aria-pressed="true">dots</button>
+      <button type="button" data-mode="ascii" aria-pressed="false">ascii</button>
     </div>
   </div>
 </section>
 
-<div class="div"></div>
-
-<!-- PARALLAX 1 -->
-<div class="par-section" id="par1">
-  <div class="par-back" id="par1-back"></div>
-  <div class="par-front" id="par1-front">
-    <div class="par-eyebrow r">The mission</div>
-    <h2 class="par-title r d1">Every system<br><span class="grad-reveal" id="gradReveal">has a weakness.</span></h2>
-    <p class="par-body r d2">I find them before adversaries do, then build defences that hold under real-world pressure.</p>
+<!-- ───────────── PLACES ───────────── -->
+<section id="places" class="intro" data-where="46.43°N 6.91°E · Montreux" style="--ground:#03050d">
+  <div class="wrap">
+    <p class="label">Experience</p>
+    <h2 class="display">Three places,<br><em>three jobs.</em></h2>
+    <article class="now rv">
+      <header>
+        <p class="when">2025 – present <span>project-based</span></p>
+        <h3>Freelance Web Developer</h3>
+        <p class="org">Self-employed · Montreux</p>
+      </header>
+      <ul>
+        <li>Built websites for clients who came through referrals, including <a href="https://saporigilitrawangan.com" target="_blank" rel="noopener">Sapori</a>, an Italian restaurant on Gili Trawangan, and art director <a href="https://nikolkuzma.com" target="_blank" rel="noopener">Nikol Kuzma</a>.</li>
+        <li>Handled design, build and launch for each site. A third site, for an upcoming event, is in progress.</li>
+      </ul>
+    </article>
   </div>
-</div>
+  <p class="route" aria-hidden="true"><span>Montreux</span><i></i><b>838 km north-west</b><i></i><span>Oxford</span></p>
+</section>
 
-<div class="div"></div>
+<section class="plate place" data-plate data-where="51.75°N 1.26°W · Oxford" style="--ground:#04050e">
+  <canvas data-scene="oxford" data-fit="cover" data-anchor="0.8,0.6" role="img" aria-label="Animated dot-matrix drawing of the Oxford skyline at dusk in the rain: the dome of the Radcliffe Camera, the spire of St Mary's and college rooftops with lit windows"></canvas>
+  <div class="plate-scrim" aria-hidden="true"></div>
+  <article class="plate-text rv">
+    <p class="label">51.7520° N, 1.2577° W</p>
+    <h2 class="place-name">Oxford</h2>
+    <p class="when">Dec 2025 – Mar 2026</p>
+    <h3>OSINT Investigator</h3>
+    <p class="org">Cherwell · Oxford newspaper, IPSO-regulated</p>
+    <ul>
+      <li>Worked directly with Cherwell's co-editors-in-chief for one Oxford term on an investigation into recorded remarks by a senior Oxford Union officer, contributing to a story published in February 2026.</li>
+      <li>Checked an anonymously submitted audio recording for signs of manipulation and confirmed the speaker's identity.</li>
+      <li>Analysed EXIF metadata and geolocated leaked photos to verify where and when events took place, and vetted sources and anonymous Instagram accounts linked to the case.</li>
+      <li>Also contributed photography, credited on <a href="https://cherwell.org" target="_blank" rel="noopener">cherwell.org</a>.</li>
+    </ul>
+  </article>
+</section>
 
-<!-- WORK -->
-<section id="work" class="sp">
-  <div class="w">
-    <div class="eyebrow r">Selected work</div>
-    <h2 class="sh r d1">Projects &amp; case studies.</h2>
-    <div class="bento">
-      <div class="glass bc feature r d1">
-        <div class="bc-viz bc-viz-dialects" aria-hidden="true">
-          <div class="dl" style="--c:#2E4A63"><span>Kuto-Kute</span></div>
-          <div class="dl" style="--c:#3F6F6A"><span>Ngeto-Ngete</span></div>
-          <div class="dl" style="--c:#B4553A"><span>Ngeno-Ngene</span></div>
-          <div class="dl" style="--c:#4F7A46"><span>Meno-Mene</span></div>
-          <div class="dl" style="--c:#B8862F"><span>Meriaq-Meriku</span></div>
-        </div>
-        <span class="bc-num">01 · Featured</span>
-        <h3 class="bc-title">SAWAH</h3>
-        <p class="bc-desc">A dictionary for languages that never got one. The first is Sasak: three million speakers on Lombok, five dialects, almost nothing written down. Anyone who speaks it can add words from their phone, and entries publish immediately rather than queueing for review. Row-level security guards all six tables. Sign-in is a magic link, so there is no password store to breach.</p>
-        <div class="bc-facts">
-          <div class="bc-fact"><b>126</b><i>Active users</i></div>
-          <div class="bc-fact"><b>16</b><i>Row-level security policies</i></div>
-        </div>
-        <div class="bc-tags" style="margin-top:24px"><span class="bc-tag">TypeScript</span><span class="bc-tag">Next.js</span><span class="bc-tag">PostgreSQL</span><span class="bc-tag">Row-Level Security</span><span class="bc-tag">Passwordless Auth</span><span class="bc-tag">Supabase</span></div>
-        <div class="bc-links">
-          <a href="https://sawah.world" target="_blank" rel="noopener" class="bc-link bc-link-primary"><span translate="no">sawah.world</span><span class="bc-foot-arr">&#8599;</span></a>
-          <a href="https://github.com/ELC1657/SAWAH" target="_blank" rel="noopener" class="bc-link"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Source<span class="bc-foot-arr">&#8599;</span></a>
-        </div>
+<p class="route route-band" aria-hidden="true" style="--ground:#04050e"><span>Oxford</span><i></i><b>12,594 km south-east</b><i></i><span>Gili Trawangan</span></p>
+
+<section class="plate place" data-plate data-where="8.35°S 116.04°E · Gili Trawangan" style="--ground:#07060f">
+  <canvas data-scene="gili" data-fit="cover" data-anchor="1,0.7" role="img" aria-label="Animated dot-matrix drawing of sunset on Gili Trawangan: Mount Agung on the horizon, outrigger boats at anchor, palms and a beach restaurant strung with lights"></canvas>
+  <div class="plate-scrim" aria-hidden="true"></div>
+  <article class="plate-text rv">
+    <p class="label">8.3500° S, 116.0400° E</p>
+    <h2 class="place-name">Gili Trawangan</h2>
+    <p class="when">Jun 2024 – Dec 2025</p>
+    <h3>IT Administrator</h3>
+    <p class="org">Paestum Resorts · restaurant &amp; Dream Divers Hotel, Indonesia</p>
+    <ul>
+      <li>Handled all IT for a restaurant and luxury boutique hotel with around 80 staff: network, devices, storage, security and staff support.</li>
+      <li>On call during shifts for hotel guests, including overnight call-outs to fix the in-room PCs.</li>
+      <li>Managed the network on a Starlink satellite connection, including DNS, DHCP and VPN.</li>
+      <li>Set up and maintained POS terminals, kitchen and bar order printers, receipt printers and kitchen order display screens.</li>
+      <li>Managed user accounts in Active Directory and Microsoft 365, and handled staff support requests through a ticketing system.</li>
+      <li>Set up a RAID 5 NAS to store and back up business and customer data.</li>
+      <li>Checked new POS and ticketing systems before rollout, including capturing their network traffic with Wireshark to confirm customer data was encrypted in transit.</li>
+    </ul>
+  </article>
+</section>
+
+<!-- ───────────── WORK ───────────── -->
+<section id="work" class="work" data-where="Things I built" style="--ground:#06070c">
+  <div class="wrap">
+    <p class="label">Projects</p>
+    <h2 class="display">Things <em>I built.</em></h2>
+
+    <article class="proj rv">
+      <figure><canvas data-scene="sniffer" role="img" aria-label="Animated dot-matrix drawing of an office network seen from above: hosts, a switch and a gateway with packets travelling between them, and attacks such as port scans flagged in red"></canvas></figure>
+      <div class="proj-body">
+        <p class="label">Python · Scapy · Textual</p>
+        <h3>Terminal Packet Sniffer</h3>
+        <p>A terminal network monitor that shows live traffic and flags ARP spoofing, port and SYN stealth scans, DNS tunnelling and exfiltration, ICMP and RST floods, and cleartext protocols (HTTP, FTP, Telnet).</p>
+        <p>It also does TLS SNI extraction, passive OS fingerprinting from TTL and TCP window size, TCP flow tracking, IPv6, and PCAP import and export for offline analysis.</p>
+        <p class="links"><a href="https://github.com/ELC1657/terminalpacketsniffer" target="_blank" rel="noopener"><span translate="no">github.com/ELC1657/terminalpacketsniffer</span> <span aria-hidden="true">↗</span></a></p>
       </div>
-      <a href="https://github.com/ELC1657/OSINTMeridian" target="_blank" rel="noopener" class="glass bc r d1">
-        <span class="bc-num">02 · 2026</span>
-        <h3 class="bc-title">OSINT Meridian</h3>
-        <p class="bc-desc">Passive recon aggregator for penetration testers. Type a target, get results from every source simultaneously in a live terminal UI: DNS, WHOIS, Shodan, VirusTotal, GitHub dorking, and more.</p>
-        <div class="bc-tags"><span class="bc-tag">Python</span><span class="bc-tag">OSINT</span><span class="bc-tag">Recon</span><span class="bc-tag">Terminal UI</span></div>
-        <div class="bc-foot">
-          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-          <span translate="no">ELC1657/OSINTMeridian</span><span class="bc-foot-arr">&#8599;</span>
-        </div>
-      </a>
-      <a href="https://github.com/ELC1657/terminalpacketsniffer" target="_blank" rel="noopener" class="glass bc r d2">
-        <span class="bc-num">03 · 2026</span>
-        <h3 class="bc-title">Terminal Packet Sniffer</h3>
-        <p class="bc-desc">Terminal-based network packet sniffer with a live TUI showing real-time traffic, automatic security alerts, PCAP export/replay, and an interactive packet detail browser.</p>
-        <div class="bc-tags"><span class="bc-tag">Python</span><span class="bc-tag">Scapy</span><span class="bc-tag">Network Security</span></div>
-        <div class="bc-foot">
-          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-          <span translate="no">ELC1657/terminalpacketsniffer</span><span class="bc-foot-arr">↗</span>
-        </div>
-      </a>
-      <a href="https://github.com/ELC1657/SSH-portfolio" target="_blank" rel="noopener" class="glass bc bc-building r d2">
-        <div class="bc-head">
-          <span class="bc-num">04 · 2026</span>
-          <span class="bc-wip"><span class="bc-wip-cur" aria-hidden="true"></span>In development</span>
-        </div>
-        <h3 class="bc-title">SSH Portfolio</h3>
-        <p class="bc-desc">This portfolio, rebuilt as a Go terminal application you connect to over SSH. Bubble Tea TUI with an animated splash, keyboard navigation, and the same sections rendered entirely in the terminal. Work in progress — follow along in the repo.</p>
-        <div class="bc-tags"><span class="bc-tag">Go</span><span class="bc-tag">Bubble Tea</span><span class="bc-tag">SSH</span><span class="bc-tag">TUI</span></div>
-        <div class="bc-foot">
-          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-          <span translate="no">ELC1657/SSH-portfolio</span><span class="bc-foot-arr">↗</span>
-        </div>
-      </a>
-      <div class="glass bc r d3">
-        <span class="bc-num">05 · 2024</span>
-        <h3 class="bc-title">Homelab NAS with VPN</h3>
-        <p class="bc-desc">Multi-disk RAID 6 storage system (Linux mdadm) with Samba/NFS shares. Self-hosted WireGuard/OpenVPN with dynamic DNS, port forwarding, and firewall rules.</p>
-        <div class="bc-tags"><span class="bc-tag">Linux</span><span class="bc-tag">WireGuard</span><span class="bc-tag">OpenVPN</span><span class="bc-tag">RAID 6</span></div>
-        <div class="bc-foot">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.8" rx="1.6"/><path d="M5.6 7V4.9a2.4 2.4 0 0 1 4.8 0V7"/></svg>
-          Private infrastructure
-        </div>
+    </article>
+
+    <article class="proj flip rv">
+      <figure><canvas data-scene="meridian" role="img" aria-label="Animated dot-matrix drawing of a rotating globe with meridians: data sources orbit it and send queries to a target while findings and risks accumulate"></canvas></figure>
+      <div class="proj-body">
+        <p class="label">Python · Textual</p>
+        <h3>Meridian: OSINT &amp; Recon Aggregator</h3>
+        <p>A recon tool that pulls data from more than 20 sources (Shodan, VirusTotal, crt.sh, URLScan, WHOIS/ASN, Wayback, breach data) about a domain, IP, email, organisation or person.</p>
+        <p>It flags common risks such as email spoofing, subdomain takeover, exposed config files and leaked credentials.</p>
+        <p class="links"><a href="https://github.com/ELC1657/OSINTMeridian" target="_blank" rel="noopener"><span translate="no">github.com/ELC1657/OSINTMeridian</span> <span aria-hidden="true">↗</span></a></p>
       </div>
-      <div class="glass bc r d3">
-        <span class="bc-num">06 · 2025</span>
-        <h3 class="bc-title">Intrusion Detection System</h3>
-        <p class="bc-desc">Network monitoring and traffic analysis system on home network using signature-based detection. Configured Snort/Suricata with Syslog for centralized logging and real-time alerting.</p>
-        <div class="bc-tags"><span class="bc-tag">Snort</span><span class="bc-tag">Suricata</span><span class="bc-tag">Wireshark</span></div>
-        <div class="bc-foot">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.8" rx="1.6"/><path d="M5.6 7V4.9a2.4 2.4 0 0 1 4.8 0V7"/></svg>
-          Private infrastructure
-        </div>
+    </article>
+
+    <article class="proj rv">
+      <figure><canvas data-scene="sawah" role="img" aria-label="Animated dot-matrix drawing of flooded rice terraces on Lombok at dawn with Mount Rinjani behind"></canvas></figure>
+      <div class="proj-body">
+        <p class="label">Next.js · TypeScript · Supabase / Postgres</p>
+        <h3>SAWAH</h3>
+        <p>A community dictionary for Sasak, the language of Lombok in Indonesia, with passwordless sign-in, a moderation queue, fuzzy search in three languages, and an interactive dialect map. <i>Sawah</i> means rice paddy.</p>
+        <p class="links">
+          <a href="https://sawah.world" target="_blank" rel="noopener"><span translate="no">sawah.world</span> <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/ELC1657/SAWAH" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+        </p>
       </div>
-    </div>
+    </article>
+
+    <article class="proj flip rv">
+      <figure><canvas data-scene="castoff" role="img" aria-label="Animated dot-matrix drawing of a container ship in a heavy swell at night with a lighthouse beam sweeping"></canvas></figure>
+      <div class="proj-body">
+        <p class="label">Unity · C# · in development</p>
+        <h3>Cast Off</h3>
+        <p>An open-world multiplayer game about cargo ships, sailing and search-and-rescue, with FFT-based ocean water simulation. I'm the solo developer. Beta is planned for spring 2027.</p>
+      </div>
+    </article>
   </div>
 </section>
 
-<div class="div"></div>
+<!-- ───────────── WRITING ───────────── -->
+<section id="writing" class="paper" data-where="Cyber++ · security blog">
+  <div class="wrap">
+    <p class="label">Writing</p>
+    <h2 class="display">Cyber<em>++</em></h2>
+    <p class="lede">My security blog: technical breakdowns of real attacks, covering infection chain, command-and-control, propagation and detection advice. <a href="https://emilianocybersec.substack.com" target="_blank" rel="noopener"><span translate="no">emilianocybersec.substack.com</span> <span aria-hidden="true">↗</span></a></p>
 
-<!-- PARALLAX 2 -->
-<div class="par-section alt" id="par2">
-  <div class="par-back" id="par2-back"></div>
-  <div class="par-front" id="par2-front">
-    <div class="par-eyebrow r">Philosophy</div>
-    <h2 class="par-title r d1"><span class="grad-reveal">Security</span> is not<br>a product.</h2>
-    <p class="par-body r d2">It’s a continuous practice. One that demands adversarial thinking, deep curiosity, and relentless iteration.</p>
-  </div>
-</div>
-
-<div class="div"></div>
-
-<!-- EXPERTISE -->
-<section id="expertise">
-  <div class="mq-head">
-    <div class="eyebrow r">Expertise</div>
-    <h2 class="sh r d1">Full-spectrum security.</h2>
-  </div>
-  <div class="mq-track">
-    <div class="mp"><span class="mpd" aria-hidden="true"></span>Network Penetration Testing</div>
-    <div class="mp"><span class="mpd g" aria-hidden="true"></span>Malware Reverse Engineering</div>
-    <div class="mp"><span class="mpd" aria-hidden="true"></span>Cloud Security Architecture</div>
-    <div class="mp"><span class="mpd g" aria-hidden="true"></span>Threat Hunting</div>
-    <div class="mp"><span class="mpd" aria-hidden="true"></span>OSINT &amp; Reconnaissance</div>
-    <div class="mp"><span class="mpd g" aria-hidden="true"></span>Binary Exploitation</div>
-    <div class="mp"><span class="mpd" aria-hidden="true"></span>Network Penetration Testing</div>
-    <div class="mp"><span class="mpd g" aria-hidden="true"></span>Malware Reverse Engineering</div>
-    <div class="mp"><span class="mpd" aria-hidden="true"></span>Cloud Security Architecture</div>
-    <div class="mp"><span class="mpd g" aria-hidden="true"></span>Threat Hunting</div>
-    <div class="mp"><span class="mpd" aria-hidden="true"></span>OSINT &amp; Reconnaissance</div>
-    <div class="mp"><span class="mpd g" aria-hidden="true"></span>Binary Exploitation</div>
-  </div>
-  <div class="mq-track rev" style="margin-top:10px">
-    <div class="mp"><span class="mpd g" aria-hidden="true"></span>Incident Response Planning</div>
-    <div class="mp"><span class="mpd" aria-hidden="true"></span>SIEM Tuning &amp; Automation</div>
-    <div class="mp"><span class="mpd g" aria-hidden="true"></span>Active Directory Attacks</div>
-    <div class="mp"><span class="mpd" aria-hidden="true"></span>Social Engineering</div>
-    <div class="mp"><span class="mpd g" aria-hidden="true"></span>Cryptography</div>
-    <div class="mp"><span class="mpd" aria-hidden="true"></span>Web Application Security</div>
-    <div class="mp"><span class="mpd g" aria-hidden="true"></span>Incident Response Planning</div>
-    <div class="mp"><span class="mpd" aria-hidden="true"></span>SIEM Tuning &amp; Automation</div>
-    <div class="mp"><span class="mpd g" aria-hidden="true"></span>Active Directory Attacks</div>
-    <div class="mp"><span class="mpd" aria-hidden="true"></span>Social Engineering</div>
-    <div class="mp"><span class="mpd g" aria-hidden="true"></span>Cryptography</div>
-    <div class="mp"><span class="mpd" aria-hidden="true"></span>Web Application Security</div>
-  </div>
-</section>
-
-<div class="div"></div>
-
-<!-- WRITING -->
-<section id="writing" class="sp">
-  <div class="w">
-    <div class="eyebrow r">Writing</div>
-    <h2 class="sh r d1">Latest articles &amp;<br><span class="grad-reveal">research.</span></h2>
-    <div class="writing-grid">
-      <a href="https://emilianocybersec.substack.com/p/handala-wiped-200000-stryker-devices" target="_blank" rel="noopener" class="glass ac r d1">
-        <div class="ac-img"><img src="handala.webp" alt="Stryker headquarters" loading="lazy" decoding="async" width="960" height="641"></div>
-        <div class="ac-body">
-          <div class="ac-date">Mar 13, 2026</div>
-          <div class="ac-title">Handala Wiped 200,000 Stryker Devices. They Didn’t Need Malware.</div>
-          <div class="ac-excerpt">Iran-linked hacking group Handala has claimed a mass destructive attack on medical technology giant Stryker, sending thousands of employees home across 79 countries.</div>
-          <div class="ac-arr">↗</div>
-        </div>
+    <div class="posts">
+      <a class="post rv" href="https://emilianocybersec.substack.com/p/handala-wiped-200000-stryker-devices" target="_blank" rel="noopener">
+        <figure><canvas data-photo="assets/img/handala.webp" role="img" aria-label="Stryker headquarters, redrawn as a dot matrix"></canvas></figure>
+        <time datetime="2026-03-13">13 March 2026</time>
+        <h3>Handala Wiped 200,000 Stryker Devices. They Didn't Need Malware.</h3>
+        <p>Iran-linked hacking group Handala has claimed a mass destructive attack on medical technology giant Stryker, sending thousands of employees home across 79 countries.</p>
       </a>
-      <a href="https://emilianocybersec.substack.com/p/ruby-jumper-how-north-koreas-scarcruft" target="_blank" rel="noopener" class="glass ac r d2">
-        <div class="ac-img"><img src="scarcruft.webp" alt="Air gap bridging" style="object-position: center 70%;" loading="lazy" decoding="async" width="960" height="639"></div>
-        <div class="ac-body">
-          <div class="ac-date">Mar 1, 2026</div>
-          <div class="ac-title">Ruby Jumper: How North Korea’s ScarCruft Is Bridging the Air Gap</div>
-          <div class="ac-excerpt">ScarCruft’s latest campaign deploys six malware families, abuses Bluetooth, and targets air-gapped networks previously thought unreachable.</div>
-          <div class="ac-arr">↗</div>
-        </div>
+      <a class="post rv" href="https://emilianocybersec.substack.com/p/ruby-jumper-how-north-koreas-scarcruft" target="_blank" rel="noopener">
+        <figure><canvas data-photo="assets/img/scarcruft.webp" role="img" aria-label="Illustration of an air-gapped network being bridged, redrawn as a dot matrix"></canvas></figure>
+        <time datetime="2026-03-01">1 March 2026</time>
+        <h3>Ruby Jumper: How North Korea's ScarCruft Is Bridging the Air Gap</h3>
+        <p>ScarCruft's latest campaign deploys six malware families, abuses Bluetooth, and targets air-gapped networks previously thought unreachable.</p>
       </a>
-      <a href="https://emilianocybersec.substack.com/p/europe-is-waking-up-to-its-digital" target="_blank" rel="noopener" class="glass ac r d3">
-        <div class="ac-img"><img src="europe.webp" alt="US EU chip" loading="lazy" decoding="async" width="960" height="639"></div>
-        <div class="ac-body">
-          <div class="ac-date">Feb 26, 2026</div>
-          <div class="ac-title">Europe Is Waking Up to Its Digital Dependency, and It’s Uncomfortable</div>
-          <div class="ac-excerpt">Washington’s unpredictability is doing what years of EU policy couldn’t: forcing Europe off American infrastructure.</div>
-          <div class="ac-arr">↗</div>
-        </div>
+      <a class="post rv" href="https://emilianocybersec.substack.com/p/europe-is-waking-up-to-its-digital" target="_blank" rel="noopener">
+        <figure><canvas data-photo="assets/img/europe.webp" role="img" aria-label="US and EU flags on a chip, redrawn as a dot matrix"></canvas></figure>
+        <time datetime="2026-02-26">26 February 2026</time>
+        <h3>Europe Is Waking Up to Its Digital Dependency, and It's Uncomfortable</h3>
+        <p>Washington's unpredictability is doing what years of EU policy couldn't: forcing Europe off American infrastructure.</p>
       </a>
-      <a href="https://emilianocybersec.substack.com/p/technical-breakdown-of-notpetya" target="_blank" rel="noopener" class="glass ac r d4">
-        <div class="ac-img"><img src="notpetya.webp" alt="NotPetya ransomware screen" loading="lazy" decoding="async" width="732" height="432"></div>
-        <div class="ac-body">
-          <div class="ac-date">Feb 25, 2026</div>
-          <div class="ac-title">Technical Breakdown of NotPetya</div>
-          <div class="ac-excerpt">How a nation-state cyber weapon disguised as ransomware wiped over $10 billion in global economic damage — and why attribution still matters.</div>
-          <div class="ac-arr">↗</div>
-        </div>
+      <a class="post rv" href="https://emilianocybersec.substack.com/p/technical-breakdown-of-notpetya" target="_blank" rel="noopener">
+        <figure><canvas data-photo="assets/img/notpetya.webp" role="img" aria-label="NotPetya ransom screen, redrawn as a dot matrix"></canvas></figure>
+        <time datetime="2026-02-25">25 February 2026</time>
+        <h3>Technical Breakdown of NotPetya</h3>
+        <p>How a nation-state cyber weapon disguised as ransomware caused over $10 billion in global economic damage, and why attribution still matters.</p>
       </a>
     </div>
   </div>
 </section>
 
-<div class="div"></div>
+<!-- ───────────── TOOLKIT ───────────── -->
+<section id="toolkit" class="paper sheet" data-where="Toolkit &amp; training">
+  <div class="wrap">
+    <p class="label">Toolkit</p>
+    <h2 class="display">What I <em>work with.</em></h2>
 
-<!-- EXPERIENCE -->
-<section id="experience" class="sp">
-  <div class="w">
-    <div class="eyebrow r">Experience</div>
-    <h2 class="sh r d1">Career <span class="grad-reveal">timeline.</span></h2>
-    <div class="tl">
-      <div class="tlr r d1">
-        <div class="tl-yr">2026 – Present</div>
-        <div class="tl-role">OSINT Researcher &amp; Photojournalist</div>
-        <div class="tl-org">Cherwell</div>
-        <div class="tl-info">Open-source intelligence research and photojournalism across editorial and media contexts.</div>
-      </div>
-      <div class="tlr r d2">
-        <div class="tl-yr">Jun 2024 – Dec 2025</div>
-        <div class="tl-role">Cybersecurity Specialist &amp; IT Administrator</div>
-        <div class="tl-org">Paestum Resorts</div>
-        <div class="tl-info">Designed and deployed RAID 5 NAS for sensitive business data. Conducted security assessments of IT infrastructure, managed network deployment, and led cross-functional teams of up to 30 staff.</div>
-      </div>
-      <div class="tlr r d3">
-        <div class="tl-yr">2018 – 2019</div>
-        <div class="tl-role">Co-Founder</div>
-        <div class="tl-org">Earthquake Charity Relief</div>
-        <div class="tl-info">Raised €11,000 and maintained direct financial control and accountability over funds through on-ground verification and transparent reporting to stakeholders.</div>
-      </div>
-    </div>
+    <dl class="spec rv">
+      <div><dt>Security &amp; networking</dt><dd>Packet analysis, OSINT, threat detection, TCP/IP, DNS, DHCP, VPN, firewalls, Wireshark, Nmap, Burp Suite, Scapy, Sherlock</dd></div>
+      <div><dt>Systems</dt><dd>Linux (Kali, Arch, Mint), Windows, macOS, Active Directory, Microsoft 365, ticketing systems, help desk and on-call support, hardware troubleshooting, POS systems, virtual machines, NAS / RAID, Azure (basic), Abacus</dd></div>
+      <div><dt>Development</dt><dd>Python, TypeScript, React / Next.js, Go, SQL, Postgres / Supabase, Unity (C#), Git</dd></div>
+      <div><dt>Training</dt><dd>
+        <ul class="status">
+          <li>CompTIA Security+ <span>in progress</span></li>
+          <li>CompTIA A+ <span>in progress</span></li>
+          <li>CS50x, HarvardX <span>coursework in progress, final project underway</span></li>
+        </ul>
+      </dd></div>
+      <div><dt>Education</dt><dd>KU Leuven, Belgium · BA Law &amp; Politics, first year completed, 2023 – 2024</dd></div>
+      <div><dt>Languages</dt><dd>Italian (native) · English (C2) · French (C1) · Indonesian (basic)</dd></div>
+    </dl>
   </div>
 </section>
 
-<div class="div"></div>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="c-w">
-    <div class="eyebrow r">Contact</div>
-    <h2 class="sh r d1" style="margin-bottom:18px">Let’s build<br><span class="grad-reveal">something secure.</span></h2>
-    <p class="r d2">I’m looking for a full-time role in offensive security or security engineering. If you’re hiring, I’d like to hear from you.</p>
-    <div class="r d2"><a href="mailto:emzo1657@pm.me?subject=Role%20enquiry" class="pill pill-blue">Send an email</a></div>
-    <div class="c-links r d3">
-      <a href="resume.pdf" download="Emiliano-Compassi-CV.pdf" class="glass cl"><span class="cl-lbl">Résumé (PDF)</span><span class="cl-arr">↓</span></a>
-      <a href="https://www.linkedin.com/in/emiliano-compassi-21b46a217/" target="_blank" rel="noopener" class="glass cl"><span class="cl-lbl">LinkedIn</span><span class="cl-arr">↗</span></a>
-      <a href="https://github.com/ELC1657" target="_blank" rel="noopener" class="glass cl"><span class="cl-lbl">GitHub</span><span class="cl-arr">↗</span></a>
-      <a href="https://emilianocybersec.substack.com" target="_blank" rel="noopener" class="glass cl"><span class="cl-lbl">Substack</span><span class="cl-arr">↗</span></a>
+<!-- ───────────── CONTACT ───────────── -->
+<section id="contact" class="plate contact" data-plate data-where="46.43°N 6.91°E · Montreux" style="--ground:#03050d">
+  <canvas data-scene="montreux" data-fit="cover" data-anchor="0.95,0.1" role="img" aria-label="The moon over the Dents du Midi and Lake Geneva, drawn as a dot matrix"></canvas>
+  <div class="plate-scrim" aria-hidden="true"></div>
+  <div class="plate-text rv">
+    <p class="label">Contact · back in Montreux</p>
+    <h2 class="display">Hiring in Vaud<br>or Geneva?<br><em>Write to me.</em></h2>
+    <p class="hero-sub">I'm looking for security, IT support or system administration roles. If you're hiring, I'd like to hear from you.</p>
+    <div class="actions">
+      <a class="btn btn-solid" href="mailto:emzo1657@pm.me?subject=Role%20enquiry">emzo1657@pm.me</a>
+      <a class="btn" href="resume.pdf" download="Emiliano-Compassi-CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
     </div>
+    <ul class="elsewhere">
+      <li><a href="https://github.com/ELC1657" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+      <li><a href="https://www.linkedin.com/in/emiliano-compassi-21b46a217/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+      <li><a href="https://emilianocybersec.substack.com" target="_blank" rel="noopener">Substack <span aria-hidden="true">↗</span></a></li>
+    </ul>
   </div>
+  <footer class="plate-foot">
+    <p>© 2026 Emiliano L. Compassi · Montreux, Switzerland</p>
+    <p>Plain HTML, CSS and WebGL · no frameworks</p>
+  </footer>
 </section>
 
 </main>
 
-<footer>
-  <span>© 2026 Emiliano L. Compassi</span>
-  <span><span class="f-dot" aria-hidden="true"></span>Open to full-time roles</span>
-  <span>CompTIA A+ · Security+ · CS50</span>
-</footer>
-
-<script>
-/* ── MOTION PREFERENCE ── */
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-/* ── THEME ── */
-/* Initial value is resolved by the inline script in <head>, before first paint. */
-const html = document.documentElement;
-const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-
-const themeBtn = document.getElementById('themeBtn');
-themeBtn.setAttribute('aria-pressed', String(html.dataset.theme === 'dark'));
-
-themeBtn.addEventListener('click', () => {
-  const next = html.dataset.theme === 'light' ? 'dark' : 'light';
-  html.dataset.theme = next;
-  themeBtn.setAttribute('aria-pressed', String(next === 'dark'));
-  try { localStorage.setItem('theme', next); } catch (e) {}
-  applyTw();
-});
-
-/* Track the OS only until the visitor makes an explicit choice */
-prefersDark.addEventListener('change', e => {
-  try { if (localStorage.getItem('theme')) return; } catch (err) { return; }
-  html.dataset.theme = e.matches ? 'dark' : 'light';
-  applyTw();
-});
-
-/* ── SCROLL REVEAL ── */
-const ro = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
-}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-document.querySelectorAll('.r').forEach(el => ro.observe(el));
-
-/* ── PARALLAX ── */
-function vpProgress(el) {
-  const rect = el.getBoundingClientRect();
-  const vh = window.innerHeight;
-  return (vh - rect.top) / (vh + rect.height);
-}
-
-/* grad vars removed — shimmer always on */
-
-let ticking = false;
-function onScroll() {
-  if (ticking) return;
-  ticking = true;
-  requestAnimationFrame(() => {
-    if (reduceMotion.matches) { ticking = false; return; }
-    // ── READ PHASE ── every layout query happens before any style write,
-    // so the browser only lays out once per frame instead of thrashing.
-    const sy = window.scrollY;
-    const vh = window.innerHeight;
-    const p1 = document.getElementById('par1');
-    const p2 = document.getElementById('par2');
-    const o1 = p1 ? (vpProgress(p1) - 0.5) * vh : null;
-    const o2 = p2 ? (vpProgress(p2) - 0.5) * vh : null;
-
-    // ── WRITE PHASE ──
-    const heroLayer = document.getElementById('heroLayer');
-    if (heroLayer) heroLayer.style.transform = `translateY(${sy * 0.4}px)`;
-    if (o1 !== null) {
-      document.getElementById('par1-back').style.transform  = `translateY(${o1 * 0.25}px)`;
-      document.getElementById('par1-front').style.transform = `translateY(${o1 * -0.12}px)`;
-    }
-    if (o2 !== null) {
-      document.getElementById('par2-back').style.transform  = `translateY(${o2 * 0.25}px)`;
-      document.getElementById('par2-front').style.transform = `translateY(${o2 * -0.12}px)`;
-    }
-
-    ticking = false;
-  });
-}
-
-window.addEventListener('scroll', onScroll, { passive: true });
-onScroll();
-
-/* ── GLASS 3D TILT ── */
-/* The containers now set `perspective`, so these rotations actually project.
-   Angles are deliberately small — at 7deg with real perspective it reads as a toy. */
-document.querySelectorAll('.glass').forEach(card => {
-  card.addEventListener('mousemove', e => {
-    if (reduceMotion.matches) return;
-    const r = card.getBoundingClientRect();
-    const cx = (e.clientX - r.left) / r.width  - .5;
-    const cy = (e.clientY - r.top)  / r.height - .5;
-    card.style.transform = `translateY(-4px) rotateY(${cx * 3}deg) rotateX(${-cy * 2.4}deg)`;
-  });
-  card.addEventListener('mouseleave', () => { card.style.transform = ''; });
-});
-
-/* ── TAG STAGGER INDEX ── */
-document.querySelectorAll('.bc-tags').forEach(wrap => {
-  wrap.querySelectorAll('.bc-tag').forEach((tag, i) => tag.style.setProperty('--i', i));
-});
-
-/* ── MAGNETIC PILLS + RIPPLE ── */
-document.querySelectorAll('.pill').forEach(btn => {
-  btn.addEventListener('mousemove', e => {
-    if (reduceMotion.matches) return;
-    const r = btn.getBoundingClientRect();
-    btn.style.transform = `translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.18}px) scale(1.04)`;
-  });
-  btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
-  btn.addEventListener('click', e => {
-    const r = btn.getBoundingClientRect();
-    const size = Math.sqrt(r.width ** 2 + r.height ** 2) * 2;
-    const rpl = document.createElement('span');
-    rpl.className = 'pill-ripple';
-    rpl.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
-    btn.appendChild(rpl);
-    rpl.addEventListener('animationend', () => rpl.remove());
-  });
-});
-
-/* ── STAT COUNT-UP ── */
-const so = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    e.target.querySelectorAll('.sc-n').forEach(el => {
-      const n = parseInt(el.textContent);
-      const suf = el.querySelector('sup')?.textContent || '';
-      let c = 0;
-      const tick = () => {
-        c += Math.ceil((n - c) / 10);
-        el.innerHTML = c + (suf ? `<sup>${suf}</sup>` : '');
-        if (c < n) requestAnimationFrame(tick);
-        else el.innerHTML = n + (suf ? `<sup>${suf}</sup>` : '');
-      };
-      tick();
-    });
-    so.unobserve(e.target);
-  });
-}, { threshold: .5 });
-document.querySelectorAll('.stats').forEach(el => so.observe(el));
-
-/* ── GRADIENT REVEAL — scroll-driven, locks at 100% ── */
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    e.preventDefault();
-    const t = document.querySelector(a.getAttribute('href'));
-    if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 48, behavior: 'smooth' });
-  });
-});
-
-/* ── ACTIVE NAV SECTION HIGHLIGHT ── */
-const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
-const navSections = document.querySelectorAll('#about, #work, #expertise, #experience, #writing, #contact');
-
-const activeObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    navLinks.forEach(a => a.classList.toggle('nav-active', a.getAttribute('href') === `#${e.target.id}`));
-  });
-}, { threshold: 0.35, rootMargin: '-48px 0px 0px 0px' });
-
-navSections.forEach(s => activeObs.observe(s));
-
-/* ── HEADING WORD REVEAL ── */
-function splitWords(el) {
-  const nodes = [...el.childNodes];
-  el.innerHTML = '';
-  let i = 0;
-  nodes.forEach(node => {
-    if (node.nodeType === 3) {
-      node.textContent.split(/(\s+)/).forEach(p => {
-        if (/\S/.test(p)) {
-          const s = document.createElement('span');
-          s.className = 'wrd';
-          s.style.setProperty('--d', `${i++ * 0.13}s`);
-          s.textContent = p;
-          el.appendChild(s);
-        } else if (p) {
-          el.appendChild(document.createTextNode(p));
-        }
-      });
-    } else if (node.nodeName === 'BR') {
-      el.appendChild(document.createElement('br'));
-    } else {
-      const wrapper = document.createElement('span');
-      wrapper.className = 'wrd';
-      wrapper.style.setProperty('--d', `${i++ * 0.13}s`);
-      wrapper.appendChild(node.cloneNode(true));
-      el.appendChild(wrapper);
-    }
-  });
-  el.classList.add('wrd-split');
-}
-
-const wrdObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    e.target.querySelectorAll('.wrd').forEach(w => w.classList.add('in'));
-    wrdObs.unobserve(e.target);
-  });
-}, { threshold: 0.15 });
-
-document.querySelectorAll('.sh, .par-title, .tl-role').forEach(el => {
-  splitWords(el);
-  wrdObs.observe(el);
-});
-
-/* ── TWEAKS ── */
-const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{"accentColor":"#0071e3","accentColor2":"#1c8b3c","glassBlur":60}/*EDITMODE-END*/;
-let tw = { ...TWEAK_DEFAULTS };
-
-function applyTw() {
-  if (html.dataset.theme !== 'dark') {
-    html.style.setProperty('--accent', tw.accentColor);
-    html.style.setProperty('--accent2', tw.accentColor2);
-  } else {
-    html.style.removeProperty('--accent');
-    html.style.removeProperty('--accent2');
-  }
-  document.querySelectorAll('.glass').forEach(c => {
-    c.style.backdropFilter = `blur(${tw.glassBlur}px) saturate(200%) brightness(105%)`;
-    c.style.webkitBackdropFilter = `blur(${tw.glassBlur}px) saturate(200%) brightness(105%)`;
-  });
-}
-applyTw();
-
-const panel = document.createElement('div');
-panel.style.cssText = `position:fixed;bottom:24px;right:24px;z-index:9000;width:230px;padding:18px 20px;
-  border-radius:18px;background:var(--glass-bg);border:.5px solid var(--glass-bd);
-  backdrop-filter:blur(48px);-webkit-backdrop-filter:blur(48px);
-  font-family:var(--sf);display:none;color:var(--text);
-  box-shadow:var(--glass-sh);`;
-panel.innerHTML = `
-  <div style="font-family:var(--sf-mono);font-size:10px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;margin-bottom:14px">Tweaks</div>
-  <label style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:10px">Accent <input type="color" id="tw1" value="${tw.accentColor}" style="border:none;background:none;cursor:pointer;width:32px;height:22px"></label>
-  <label style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:10px">Secondary <input type="color" id="tw2" value="${tw.accentColor2}" style="border:none;background:none;cursor:pointer;width:32px;height:22px"></label>
-  <label style="display:block;font-size:12px;color:var(--text2)">Glass blur <input type="range" id="tw3" min="16" max="80" value="${tw.glassBlur}" style="width:100%;margin-top:5px;accent-color:var(--accent)"></label>`;
-document.body.appendChild(panel);
-panel.querySelector('#tw1').addEventListener('input', e=>{tw.accentColor=e.target.value;applyTw();window.parent.postMessage({type:'__edit_mode_set_keys',edits:tw},'*');});
-panel.querySelector('#tw2').addEventListener('input', e=>{tw.accentColor2=e.target.value;applyTw();window.parent.postMessage({type:'__edit_mode_set_keys',edits:tw},'*');});
-panel.querySelector('#tw3').addEventListener('input', e=>{tw.glassBlur=+e.target.value;applyTw();window.parent.postMessage({type:'__edit_mode_set_keys',edits:tw},'*');});
-window.addEventListener('message', e => {
-  if (e.data?.type==='__activate_edit_mode')   panel.style.display='block';
-  if (e.data?.type==='__deactivate_edit_mode') panel.style.display='none';
-});
-window.parent.postMessage({type:'__edit_mode_available'},'*');
-</script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
