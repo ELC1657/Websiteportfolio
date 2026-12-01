@@ -56,7 +56,7 @@ h3 { font-family: var(--sans); font-weight: 600; font-size: 21px; letter-spacing
 }
 .bar a, .bar button { pointer-events: auto; }
 .bar-name { font-family: var(--serif); font-size: 21px; text-decoration: none; letter-spacing: -.01em; white-space: nowrap; }
-.bar-where { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; display: flex; align-items: center; gap: 9px; white-space: nowrap; min-width: 30ch; }
+.bar-where { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; display: flex; align-items: center; gap: 9px; white-space: nowrap; min-width: 20ch; }
 .bar-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: pulse 2.4s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .25; } }
 .bar nav { display: flex; justify-content: flex-end; align-items: center; gap: 24px; }
@@ -106,13 +106,6 @@ h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(58px, 9.6vw, 
 .place li { position: relative; padding-left: 20px; margin-bottom: 9px; color: var(--cream-2); text-wrap: pretty; }
 .place li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
 
-/* Route between places: a dotted flight line with the distance on it */
-.route { display: flex; align-items: center; gap: 18px; padding: 54px var(--gutter); font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--cream-3); background: var(--ground); white-space: nowrap; }
-.route i { flex: 1; height: 6px; background: radial-gradient(circle, currentColor 1.4px, transparent 1.8px) 0 50% / 12px 6px repeat-x; opacity: .7; animation: fly 1.2s linear infinite; }
-.route b { font-weight: 400; color: var(--gold); }
-.route span { color: var(--cream); }
-@keyframes fly { to { background-position: 12px 50%; } }
-
 /* ── PLACES ── */
 .place { padding-top: 110px; }
 /* Place scenes keep close to their own proportions and fade into the ground colour above and below */
@@ -124,8 +117,7 @@ h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(58px, 9.6vw, 
   linear-gradient(0deg, color-mix(in srgb, var(--ground) 85%, transparent) 0%, transparent 14%); }
 /* Job title leads; the place sits under it */
 .job-title { font-family: var(--serif); font-weight: 400; font-size: clamp(46px, 6.2vw, 104px); line-height: .92; letter-spacing: -.022em; margin: 14px 0 20px -0.03em; max-width: 640px !important; text-wrap: balance; }
-.job-loc { font-family: var(--serif); font-style: italic; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.1; color: var(--gold); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
-.job-loc span { font-family: var(--mono); font-style: normal; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--cream-3); }
+.job-loc { font-family: var(--serif); font-style: italic; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.1; color: var(--gold); }
 .place .org { margin: 10px 0 20px; font-weight: 600; color: var(--cream); }
 .place ul { font-size: 16px; }
 
@@ -192,7 +184,6 @@ canvas.no-gl { visibility: hidden; }
   h1 { white-space: normal; }
   .place { padding-top: 0; }
   .intro { padding: 80px 0 28px; }
-  .route { padding: 38px var(--gutter); gap: 10px; font-size: 10px; letter-spacing: .08em; }
   .work { padding: 90px 0 80px; }
   .proj, .proj.flip { grid-template-columns: 1fr; margin-top: 64px; gap: 22px; }
   .proj.flip figure { order: 0; }
@@ -206,6 +197,6 @@ canvas.no-gl { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rv { opacity: 1; transform: none; transition: none; }
-  .bar-dot, .route i { animation: none; }
+  .bar-dot { animation: none; }
   .btn, .post figure { transition: none; }
 }
