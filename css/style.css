@@ -59,10 +59,16 @@ h3 { font-family: var(--sans); font-weight: 600; font-size: 21px; letter-spacing
 .bar-where { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; display: flex; align-items: center; gap: 9px; white-space: nowrap; min-width: 20ch; }
 .bar-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: pulse 2.4s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .25; } }
-.bar nav { display: flex; justify-content: flex-end; align-items: center; gap: 24px; }
+.bar nav { display: flex; justify-content: flex-end; align-items: center; gap: 22px; white-space: nowrap; }
 .bar nav a { text-decoration: none; opacity: .78; }
 .bar nav a:hover { opacity: 1; }
-.bar .bar-cv { opacity: 1; border: 1px solid currentColor; padding: 5px 12px; border-radius: 999px; }
+.bar-id { display: flex; align-items: center; gap: 18px; }
+/* Language switch: a sprung thumb you can tap, drag or flick */
+.lang { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; flex: none; border: 1px solid currentColor; border-radius: 999px; padding: 2px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.lang-thumb { position: absolute; top: 2px; bottom: 2px; left: 2px; width: calc(50% - 2px); border-radius: 999px; background: #fff; }
+.lang[data-cur="1"] .lang-thumb { left: 50%; }
+.lang a { position: relative; padding: 4px 10px; text-align: center; text-decoration: none; color: #fff; mix-blend-mode: difference; -webkit-user-drag: none; }
+.bar .bar-cv { flex: none; white-space: nowrap; opacity: 1; border: 1px solid currentColor; padding: 5px 12px; border-radius: 999px; }
 
 /* ── BUTTONS ── */
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
@@ -166,7 +172,8 @@ canvas.no-gl { visibility: hidden; }
 @media (max-width: 1080px) {
   .bar { grid-template-columns: 1fr auto; }
   .bar-where { display: none; }
-  .bar nav a:not(.bar-cv) { display: none; }
+  .bar nav > a:not(.bar-cv) { display: none; }
+  .bar nav { gap: 12px; }
 }
 @media (max-width: 860px) {
   body { font-size: 16px; }
